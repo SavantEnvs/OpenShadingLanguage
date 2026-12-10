@@ -1,0 +1,99 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/message-a.oso
+shader a
+param	float	Kd	0.5		%read{1,2} %write{2147483647,-1}
+oparam	float	f_out	0		%read{4,4} %write{1,1}
+oparam	color	c_out	0 0 0		%read{4,7} %write{3,3}
+oparam	float	dummy	0		%read{2147483647,-1} %write{0,0} %initexpr
+global	normal	N	%read{9,9} %write{2147483647,-1}
+global	float	u	%read{0,0} %write{2147483647,-1}
+global	float	v	%read{0,0} %write{2147483647,-1}
+local	closure color	cc	%read{11,12} %write{10,10}
+local	float[4]	array	%read{14,18} %write{13,13}
+local	int	c	%read{23,23} %write{20,20}
+const	int	$const1	2		%read{17,17} %write{2147483647,-1}
+temp	float	$tmp1	%read{3,3} %write{2,2}
+const	float	$const2	2		%read{2,7} %write{2147483647,-1}
+const	int	$const3	1		%read{16,16} %write{2147483647,-1}
+const	float	$const4	1		%read{3,3} %write{2147483647,-1}
+const	string	$const5	"a: f_out = %g, c_out = %g\n"		%read{4,4} %write{2147483647,-1}
+const	string	$const6	"foo"		%read{6,6} %write{2147483647,-1}
+temp	color	$tmp2	%read{6,6} %write{5,5}
+const	string	$const7	"a: set message 'foo' to %g\n"		%read{8,8} %write{2147483647,-1}
+temp	color	$tmp3	%read{8,8} %write{7,7}
+temp	closure color	$tmp4	%read{10,10} %write{9,9}
+const	string	$const8	"diffuse"		%read{9,9} %write{2147483647,-1}
+const	float	$const9	0.5		%read{10,10} %write{2147483647,-1}
+const	string	$const10	"cc"		%read{11,11} %write{2147483647,-1}
+const	string	$const11	"a: set message 'cc' to %s\n"		%read{12,12} %write{2147483647,-1}
+const	float[4]	$const12	42 43 44 45 		%read{13,13} %write{2147483647,-1}
+const	string	$const13	"array"		%read{14,14} %write{2147483647,-1}
+const	string	$const14	"a: set message 'array' to { %g %g %g %g }\n"		%read{19,19} %write{2147483647,-1}
+const	int	$const15	0		%read{15,21} %write{2147483647,-1}
+temp	float	$tmp5	%read{19,19} %write{15,15}
+temp	float	$tmp6	%read{19,19} %write{16,16}
+temp	float	$tmp7	%read{19,19} %write{17,17}
+const	int	$const16	3		%read{18,18} %write{2147483647,-1}
+temp	float	$tmp8	%read{19,19} %write{18,18}
+temp	int	$tmp9	%read{21,21} %write{20,20}
+const	string	$const17	"wrong_direction_test"		%read{20,20} %write{2147483647,-1}
+temp	int	$tmp10	%read{22,22} %write{21,21}
+const	string	$const18	"unexpected result from getmessage - fetched value %d"		%read{23,23} %write{2147483647,-1}
+code dummy
+# testsuite/message/a.osl:9
+#     )
+	add		dummy u v 	%filename{"testsuite/message/a.osl"} %line{9} %argrw{"wrr"}
+code ___main___
+# testsuite/message/a.osl:12
+#     c_out = color (Kd/2, 1, 1);
+	assign		f_out Kd 	%filename{"testsuite/message/a.osl"} %line{12} %argrw{"wr"}
+# testsuite/message/a.osl:13
+#     printf ("a: f_out = %g, c_out = %g\n", f_out, c_out);
+	div		$tmp1 Kd $const2 	%line{13} %argrw{"wrr"}
+	color		c_out $tmp1 $const4 $const4 	%argrw{"wrrr"}
+# testsuite/message/a.osl:14
+#     setmessage ("foo", c_out/2);
+	printf		$const5 f_out c_out 	%line{14} %argrw{"rrr"}
+# testsuite/message/a.osl:15
+#     printf ("a: set message 'foo' to %g\n", c_out/2);
+	div		$tmp2 c_out $const2 	%line{15} %argrw{"wrr"}
+	setmessage	$const6 $tmp2 	%argrw{"rr"}
+# testsuite/message/a.osl:16
+# 
+	div		$tmp3 c_out $const2 	%line{16} %argrw{"wrr"}
+	printf		$const7 $tmp3 	%argrw{"rr"}
+# testsuite/message/a.osl:19
+#     setmessage ("cc", cc);
+	closure		$tmp4 $const8 N 	%line{19} %argrw{"wrr"}
+	mul		cc $tmp4 $const9 	%argrw{"wrr"}
+# testsuite/message/a.osl:20
+#     printf ("a: set message 'cc' to %s\n", cc);
+	setmessage	$const10 cc 	%line{20} %argrw{"rr"}
+# testsuite/message/a.osl:21
+# 
+	printf		$const11 cc 	%line{21} %argrw{"rr"}
+# testsuite/message/a.osl:24
+#     setmessage ("array", array);
+	assign		array $const12 	%line{24} %argrw{"wr"}
+# testsuite/message/a.osl:25
+#     printf ("a: set message 'array' to { %g %g %g %g }\n",
+	setmessage	$const13 array 	%line{25} %argrw{"rr"}
+# testsuite/message/a.osl:27
+# 
+	aref		$tmp5 array $const15 	%line{27} %argrw{"wrr"}
+	aref		$tmp6 array $const3 	%argrw{"wrr"}
+	aref		$tmp7 array $const1 	%argrw{"wrr"}
+	aref		$tmp8 array $const16 	%argrw{"wrr"}
+# testsuite/message/a.osl:26
+#             array[0], array[1], array[2], array[3]);
+	printf		$const14 $tmp5 $tmp6 $tmp7 $tmp8 	%line{26} %argrw{"rrrrr"}
+# testsuite/message/a.osl:31
+#        error("unexpected result from getmessage - fetched value %d", c);
+	getmessage	$tmp9 $const17 c 	%line{31} %argrw{"wrw"}
+	neq		$tmp10 $tmp9 $const15 	%argrw{"wrr"}
+	if		$tmp10 24 24 	%argrw{"r"}
+# testsuite/message/a.osl:32
+# }
+	error		$const18 c 	%line{32} %argrw{"rr"}
+	end

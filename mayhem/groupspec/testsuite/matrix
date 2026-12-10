@@ -1,0 +1,1 @@
+param matrix m 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 ; shader a l1 ; param float f_in 3 ; shader b l2 ; connect l1.c_out l2.c_in

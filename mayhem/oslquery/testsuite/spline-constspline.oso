@@ -1,0 +1,50 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/spline-constspline.oso
+shader constspline
+oparam	color	Cspline	0 0 0		%read{2147483647,-1} %write{13,13}
+global	float	u	%read{13,13} %write{2147483647,-1}
+global	float	v	%read{9,9} %write{2147483647,-1}
+local	color[9]	colors	%read{13,13} %write{0,8}
+const	color	$const1	0 0 0		%read{0,8} %write{2147483647,-1}
+const	int	$const2	0		%read{0,0} %write{2147483647,-1}
+const	color	$const3	0 0 1		%read{1,1} %write{2147483647,-1}
+const	int	$const4	1		%read{1,1} %write{2147483647,-1}
+const	color	$const5	0 1 0		%read{2,2} %write{2147483647,-1}
+const	int	$const6	2		%read{2,2} %write{2147483647,-1}
+const	color	$const7	0 1 1		%read{3,3} %write{2147483647,-1}
+const	int	$const8	3		%read{3,3} %write{2147483647,-1}
+const	color	$const9	1 0 0		%read{4,4} %write{2147483647,-1}
+const	int	$const10	4		%read{4,4} %write{2147483647,-1}
+const	color	$const11	1 0 1		%read{5,5} %write{2147483647,-1}
+const	int	$const12	5		%read{5,5} %write{2147483647,-1}
+const	color	$const13	1 1 0		%read{6,6} %write{2147483647,-1}
+const	int	$const14	6		%read{6,6} %write{2147483647,-1}
+const	color	$const15	1 1 1		%read{7,7} %write{2147483647,-1}
+const	int	$const16	7		%read{7,7} %write{2147483647,-1}
+const	int	$const17	8		%read{8,8} %write{2147483647,-1}
+temp	string	$tmp10	%read{13,13} %write{11,12}
+const	float	$const18	0.5		%read{9,9} %write{2147483647,-1}
+temp	int	$tmp11	%read{10,10} %write{9,9}
+const	string	$const19	"constant"		%read{11,11} %write{2147483647,-1}
+const	string	$const20	"linear"		%read{12,12} %write{2147483647,-1}
+code ___main___
+# testsuite/spline/constspline.osl:8
+#                         color(1,0,0), color(1,0,1), color(1,1,0), color(1,1,1),
+	aassign		colors $const2 $const1 	%filename{"testsuite/spline/constspline.osl"} %line{8} %argrw{"wrr"}
+	aassign		colors $const4 $const3 	%argrw{"wrr"}
+	aassign		colors $const6 $const5 	%argrw{"wrr"}
+	aassign		colors $const8 $const7 	%argrw{"wrr"}
+	aassign		colors $const10 $const9 	%argrw{"wrr"}
+	aassign		colors $const12 $const11 	%argrw{"wrr"}
+	aassign		colors $const14 $const13 	%argrw{"wrr"}
+	aassign		colors $const16 $const15 	%argrw{"wrr"}
+	aassign		colors $const17 $const1 	%argrw{"wrr"}
+# testsuite/spline/constspline.osl:12
+# }
+	lt		$tmp11 v $const18 	%line{12} %argrw{"wrr"}
+	if		$tmp11 12 13 	%argrw{"r"}
+	assign		$tmp10 $const19 	%argrw{"wr"}
+	assign		$tmp10 $const20 	%argrw{"wr"}
+	spline		Cspline $tmp10 u colors 	%argrw{"wrrr"}
+	end

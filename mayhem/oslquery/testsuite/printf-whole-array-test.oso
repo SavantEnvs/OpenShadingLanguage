@@ -1,0 +1,68 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/printf-whole-array-test.oso
+shader test
+param	int[5]	iarray	1 2 3 4 5		%read{0,7} %write{2147483647,-1}
+param	string[5]	sarray	"a" "b" "c" "d" "e"		%read{1,13} %write{2147483647,-1}
+param	float[5]	farray	1 2 3 4 5		%read{2,19} %write{2147483647,-1}
+const	string	$const1	"iarray = %i\n"		%read{0,0} %write{2147483647,-1}
+const	string	$const2	"sarray = %s\n"		%read{1,1} %write{2147483647,-1}
+const	string	$const3	"farray = %f\n"		%read{2,2} %write{2147483647,-1}
+const	string	$const4	"ielems reversed = %d %d %d %d %d\n"		%read{8,8} %write{2147483647,-1}
+const	int	$const5	4		%read{3,15} %write{2147483647,-1}
+temp	int	$tmp1	%read{8,8} %write{3,3}
+const	int	$const6	3		%read{4,16} %write{2147483647,-1}
+temp	int	$tmp2	%read{8,8} %write{4,4}
+const	int	$const7	2		%read{5,17} %write{2147483647,-1}
+temp	int	$tmp3	%read{8,8} %write{5,5}
+const	int	$const8	1		%read{6,18} %write{2147483647,-1}
+temp	int	$tmp4	%read{8,8} %write{6,6}
+const	int	$const9	0		%read{7,19} %write{2147483647,-1}
+temp	int	$tmp5	%read{8,8} %write{7,7}
+const	string	$const10	"selems reversed = %s %s %s %s %s\n"		%read{14,14} %write{2147483647,-1}
+temp	string	$tmp6	%read{14,14} %write{9,9}
+temp	string	$tmp7	%read{14,14} %write{10,10}
+temp	string	$tmp8	%read{14,14} %write{11,11}
+temp	string	$tmp9	%read{14,14} %write{12,12}
+temp	string	$tmp10	%read{14,14} %write{13,13}
+const	string	$const11	"felems reversed = %f %f %f %f %f\n"		%read{20,20} %write{2147483647,-1}
+temp	float	$tmp11	%read{20,20} %write{15,15}
+temp	float	$tmp12	%read{20,20} %write{16,16}
+temp	float	$tmp13	%read{20,20} %write{17,17}
+temp	float	$tmp14	%read{20,20} %write{18,18}
+temp	float	$tmp15	%read{20,20} %write{19,19}
+code ___main___
+# testsuite/printf-whole-array/test.osl:12
+#     printf ("sarray = %s\n", sarray);
+	printf		$const1 iarray 	%filename{"testsuite/printf-whole-array/test.osl"} %line{12} %argrw{"rr"}
+# testsuite/printf-whole-array/test.osl:13
+#     printf ("farray = %f\n", farray);
+	printf		$const2 sarray 	%line{13} %argrw{"rr"}
+# testsuite/printf-whole-array/test.osl:14
+# 
+	printf		$const3 farray 	%line{14} %argrw{"rr"}
+# testsuite/printf-whole-array/test.osl:17
+#     printf ("selems reversed = %s %s %s %s %s\n", sarray[4], sarray[3], sarray[2], sarray[1], sarray[0]);
+	aref		$tmp1 iarray $const5 	%line{17} %argrw{"wrr"}
+	aref		$tmp2 iarray $const6 	%argrw{"wrr"}
+	aref		$tmp3 iarray $const7 	%argrw{"wrr"}
+	aref		$tmp4 iarray $const8 	%argrw{"wrr"}
+	aref		$tmp5 iarray $const9 	%argrw{"wrr"}
+	printf		$const4 $tmp1 $tmp2 $tmp3 $tmp4 $tmp5 	%argrw{"rrrrrr"}
+# testsuite/printf-whole-array/test.osl:18
+#     printf ("felems reversed = %f %f %f %f %f\n", farray[4], farray[3], farray[2], farray[1], farray[0]);
+	aref		$tmp6 sarray $const5 	%line{18} %argrw{"wrr"}
+	aref		$tmp7 sarray $const6 	%argrw{"wrr"}
+	aref		$tmp8 sarray $const7 	%argrw{"wrr"}
+	aref		$tmp9 sarray $const8 	%argrw{"wrr"}
+	aref		$tmp10 sarray $const9 	%argrw{"wrr"}
+	printf		$const10 $tmp6 $tmp7 $tmp8 $tmp9 $tmp10 	%argrw{"rrrrrr"}
+# testsuite/printf-whole-array/test.osl:19
+# }
+	aref		$tmp11 farray $const5 	%line{19} %argrw{"wrr"}
+	aref		$tmp12 farray $const6 	%argrw{"wrr"}
+	aref		$tmp13 farray $const7 	%argrw{"wrr"}
+	aref		$tmp14 farray $const8 	%argrw{"wrr"}
+	aref		$tmp15 farray $const9 	%argrw{"wrr"}
+	printf		$const11 $tmp11 $tmp12 $tmp13 $tmp14 $tmp15 	%argrw{"rrrrrr"}
+	end

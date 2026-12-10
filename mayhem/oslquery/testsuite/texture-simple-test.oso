@@ -1,0 +1,13 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/texture-simple-test.oso
+shader test
+param	string	filename	"../common/textures/mandrill.tif"		%read{0,0} %write{2147483647,-1}
+oparam	color	Cout	0 0 0		%read{2147483647,-1} %write{0,0}
+global	float	u	%read{0,0} %write{2147483647,-1} %derivs
+global	float	v	%read{0,0} %write{2147483647,-1} %derivs
+code ___main___
+# testsuite/texture-simple/test.osl:10
+# }
+	texture		Cout filename u v 	%filename{"testsuite/texture-simple/test.osl"} %line{10} %argrw{"wrrr"} %argderivs{2,3}
+	end

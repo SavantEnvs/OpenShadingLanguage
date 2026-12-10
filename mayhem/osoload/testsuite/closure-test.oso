@@ -1,0 +1,134 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/closure-test.oso
+shader test
+param	float	Kd	0.5		%read{1,1} %write{2147483647,-1}
+param	float	Ks	0.5		%read{5,5} %write{2147483647,-1}
+param	float	exponent	20		%read{4,4} %write{2147483647,-1}
+param	color	opacity	0.5 0.5 0.5		%read{9,11} %write{2147483647,-1}
+param	closure color	closureparam			%read{2147483647,-1} %write{2147483647,-1}
+global	normal	N	%read{0,31} %write{2147483647,-1}
+global	float	u	%read{30,30} %write{2147483647,-1}
+global	closure color	Ci	%read{2,33} %write{1,32}
+local	closure color	spec	%read{6,6} %write{5,5}
+local	closure color	xclosure	%read{2147483647,-1} %write{34,35}
+temp	closure color	$tmp1	%read{1,1} %write{0,0}
+const	string	$const1	"label"		%read{0,31} %write{2147483647,-1}
+const	string	$const2	"first"		%read{0,0} %write{2147483647,-1}
+const	string	$const3	"second"		%read{0,0} %write{2147483647,-1}
+const	string	$const4	"diffuse"		%read{0,31} %write{2147483647,-1}
+const	string	$const5	"  Ci = %s\n"		%read{2,33} %write{2147483647,-1}
+const	string	$const6	"adding specular term:"		%read{3,3} %write{2147483647,-1}
+temp	closure color	$tmp2	%read{5,5} %write{4,4}
+const	string	$const7	"one"		%read{4,4} %write{2147483647,-1}
+const	string	$const8	"phong"		%read{4,4} %write{2147483647,-1}
+const	string	$const9	"adding transparency:"		%read{8,8} %write{2147483647,-1}
+temp	closure color	$tmp3	%read{13,13} %write{9,9}
+temp	closure color	$tmp4	%read{12,12} %write{10,10}
+const	string	$const10	"transparent"		%read{10,10} %write{2147483647,-1}
+temp	color	$tmp5	%read{12,12} %write{11,11}
+const	float	$const12	1		%read{11,11} %write{2147483647,-1}
+temp	closure color	$tmp6	%read{13,13} %write{12,12}
+const	string	$const13	"adding emission:"		%read{15,15} %write{2147483647,-1}
+temp	closure color	$tmp7	%read{17,17} %write{16,16}
+const	string	$const14	"emission"		%read{16,16} %write{2147483647,-1}
+const	string	$const15	"adding debug:"		%read{19,19} %write{2147483647,-1}
+temp	closure color	$tmp8	%read{21,21} %write{20,20}
+const	string	$const16	"MyAOV"		%read{20,20} %write{2147483647,-1}
+const	string	$const17	"debug"		%read{20,20} %write{2147483647,-1}
+const	float	$const18	0.25		%read{21,21} %write{2147483647,-1}
+temp	closure color	$tmp9	%read{22,22} %write{21,21}
+const	string	$const19	"adding holdout:"		%read{24,24} %write{2147483647,-1}
+temp	closure color	$tmp10	%read{26,26} %write{25,25}
+const	string	$const20	"holdout"		%read{25,25} %write{2147483647,-1}
+const	float	$const21	0.5		%read{26,26} %write{2147483647,-1}
+temp	closure color	$tmp11	%read{27,27} %write{26,26}
+const	string	$const22	"adding varying keyword parameter:"		%read{29,29} %write{2147483647,-1}
+temp	closure color	$tmp12	%read{32,32} %write{31,31}
+temp	string	$tmp13	%read{31,31} %write{30,30}
+const	string	$const23	"%f"		%read{30,30} %write{2147483647,-1}
+const	int	$const24	0		%read{34,35} %write{2147483647,-1}
+code ___main___
+# testsuite/closure/test.osl:11
+#     printf ("  Ci = %s\n", Ci);
+	closure		$tmp1 $const4 N $const1 $const2 $const1 $const3 	%filename{"testsuite/closure/test.osl"} %line{11} %argrw{"wrrrrrr"}
+	mul		Ci $tmp1 Kd 	%argrw{"wrr"}
+# testsuite/closure/test.osl:12
+# 
+	printf		$const5 Ci 	%line{12} %argrw{"rr"}
+# testsuite/closure/test.osl:14
+#     closure color spec = Ks * phong(N, exponent, "label", "one");  // also test assignment
+	printf		$const6 	%line{14} %argrw{"r"}
+# testsuite/closure/test.osl:15
+#     Ci += spec;
+	closure		$tmp2 $const8 N exponent $const1 $const7 	%line{15} %argrw{"wrrrrr"}
+	mul		spec $tmp2 Ks 	%argrw{"wrr"}
+# testsuite/closure/test.osl:16
+#     printf ("  Ci = %s\n", Ci);
+	add		Ci Ci spec 	%line{16} %argrw{"wrr"}
+# testsuite/closure/test.osl:17
+# 
+	printf		$const5 Ci 	%line{17} %argrw{"rr"}
+# testsuite/closure/test.osl:20
+#     Ci = opacity * Ci + (1 - opacity) * transparent();
+	printf		$const9 	%line{20} %argrw{"r"}
+# testsuite/closure/test.osl:21
+#     printf ("  Ci = %s\n", Ci);
+	mul		$tmp3 Ci opacity 	%line{21} %argrw{"wrr"}
+	closure		$tmp4 $const10 	%argrw{"wr"}
+	sub		$tmp5 $const12 opacity 	%argrw{"wrr"}
+	mul		$tmp6 $tmp4 $tmp5 	%argrw{"wrr"}
+	add		Ci $tmp3 $tmp6 	%argrw{"wrr"}
+# testsuite/closure/test.osl:22
+# 
+	printf		$const5 Ci 	%line{22} %argrw{"rr"}
+# testsuite/closure/test.osl:25
+#     Ci += emission();
+	printf		$const13 	%line{25} %argrw{"r"}
+# testsuite/closure/test.osl:26
+#     printf ("  Ci = %s\n", Ci);
+	closure		$tmp7 $const14 	%line{26} %argrw{"wr"}
+	add		Ci Ci $tmp7 	%argrw{"wrr"}
+# testsuite/closure/test.osl:27
+# 
+	printf		$const5 Ci 	%line{27} %argrw{"rr"}
+# testsuite/closure/test.osl:30
+#     Ci += 0.25 * debug("MyAOV");
+	printf		$const15 	%line{30} %argrw{"r"}
+# testsuite/closure/test.osl:31
+#     printf ("  Ci = %s\n", Ci);
+	closure		$tmp8 $const17 $const16 	%line{31} %argrw{"wrr"}
+	mul		$tmp9 $tmp8 $const18 	%argrw{"wrr"}
+	add		Ci Ci $tmp9 	%argrw{"wrr"}
+# testsuite/closure/test.osl:32
+# 
+	printf		$const5 Ci 	%line{32} %argrw{"rr"}
+# testsuite/closure/test.osl:35
+#     Ci += 0.5 * holdout();
+	printf		$const19 	%line{35} %argrw{"r"}
+# testsuite/closure/test.osl:36
+#     printf ("  Ci = %s\n", Ci);
+	closure		$tmp10 $const20 	%line{36} %argrw{"wr"}
+	mul		$tmp11 $tmp10 $const21 	%argrw{"wrr"}
+	add		Ci Ci $tmp11 	%argrw{"wrr"}
+# testsuite/closure/test.osl:37
+# 
+	printf		$const5 Ci 	%line{37} %argrw{"rr"}
+# testsuite/closure/test.osl:40
+#     Ci += diffuse( N, "label", format( "%f", u ) );
+	printf		$const22 	%line{40} %argrw{"r"}
+# testsuite/closure/test.osl:41
+#     printf ("  Ci = %s\n", Ci);
+	format		$tmp13 $const23 u 	%line{41} %argrw{"wrr"}
+	closure		$tmp12 $const4 N $const1 $tmp13 	%argrw{"wrrrr"}
+	add		Ci Ci $tmp12 	%argrw{"wrr"}
+# testsuite/closure/test.osl:42
+# 
+	printf		$const5 Ci 	%line{42} %argrw{"rr"}
+# testsuite/closure/test.osl:44
+#     xclosure = 0;
+	assign		xclosure $const24 	%line{44} %argrw{"wr"}
+# testsuite/closure/test.osl:45
+# }
+	assign		xclosure $const24 	%line{45} %argrw{"wr"}
+	end

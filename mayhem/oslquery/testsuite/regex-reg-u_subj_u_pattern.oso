@@ -1,0 +1,97 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/regex-reg-u_subj_u_pattern.oso
+shader u_subj_u_pattern
+oparam	vector	cout	0 0 0		%read{2147483647,-1} %write{26,26}
+global	float	u	%read{14,25} %write{2147483647,-1}
+global	float	v	%read{18,24} %write{2147483647,-1}
+local	string	u_subj	%read{7,12} %write{0,0}
+local	int	a	%read{15,15} %write{1,7}
+local	int	b	%read{13,13} %write{2,8}
+local	int	c	%read{19,19} %write{3,9}
+local	int	d	%read{17,17} %write{4,10}
+local	int	e	%read{22,22} %write{5,11}
+local	int	f	%read{22,22} %write{6,12}
+const	string	$const1	"electric blue"		%read{0,0} %write{2147483647,-1}
+const	int	$const2	3		%read{1,1} %write{2147483647,-1}
+const	int	$const3	2		%read{2,2} %write{2147483647,-1}
+const	int	$const4	5		%read{3,3} %write{2147483647,-1}
+const	int	$const5	1		%read{4,4} %write{2147483647,-1}
+const	int	$const6	6		%read{5,5} %write{2147483647,-1}
+const	int	$const7	8		%read{6,6} %write{2147483647,-1}
+const	string	$const8	"ham"		%read{7,7} %write{2147483647,-1}
+const	string	$const9	"ue"		%read{8,8} %write{2147483647,-1}
+const	string	$const10	"$el"		%read{9,9} %write{2147483647,-1}
+const	string	$const11	"el[a-b]"		%read{10,10} %write{2147483647,-1}
+const	string	$const12	".*tric"		%read{11,11} %write{2147483647,-1}
+const	string	$const13	"blue"		%read{12,12} %write{2147483647,-1}
+temp	float	$tmp1	%read{16,16} %write{14,14}
+temp	float	$tmp2	%read{14,14} %write{13,13}
+temp	float	$tmp3	%read{26,26} %write{16,16}
+temp	float	$tmp4	%read{16,16} %write{15,15}
+temp	float	$tmp5	%read{20,20} %write{18,18}
+temp	float	$tmp6	%read{18,18} %write{17,17}
+temp	float	$tmp7	%read{21,21} %write{20,20}
+temp	float	$tmp8	%read{20,20} %write{19,19}
+temp	float	$tmp9	%read{26,26} %write{21,21}
+temp	int	$tmp10	%read{23,23} %write{22,22}
+temp	float	$tmp11	%read{25,25} %write{24,24}
+temp	float	$tmp12	%read{24,24} %write{23,23}
+temp	float	$tmp13	%read{26,26} %write{25,25}
+code ___main___
+# testsuite/regex-reg/u_subj_u_pattern.osl:9
+#    
+	assign		u_subj $const1 	%filename{"testsuite/regex-reg/u_subj_u_pattern.osl"} %line{9} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:11
+#     int b = 2;
+	assign		a $const2 	%line{11} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:12
+#     int c = 5;
+	assign		b $const3 	%line{12} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:13
+#     int d = 1;
+	assign		c $const4 	%line{13} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:14
+#     int e = 6;
+	assign		d $const5 	%line{14} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:15
+#     int f = 8;
+	assign		e $const6 	%line{15} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:16
+# 
+	assign		f $const7 	%line{16} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:18
+#     b =  regex_match (u_subj, "ue");  // should match
+	regex_match	a u_subj $const8 	%line{18} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:19
+#     c =  regex_match (u_subj, "$el");
+	regex_match	b u_subj $const9 	%line{19} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:20
+#     d =  regex_match (u_subj, "el[a-b]");
+	regex_match	c u_subj $const10 	%line{20} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:21
+#     e =  regex_match (u_subj, ".*tric");       // should match
+	regex_match	d u_subj $const11 	%line{21} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:22
+#     f =  regex_search (u_subj, "blue");
+	regex_match	e u_subj $const12 	%line{22} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:23
+# 
+	regex_search	f u_subj $const13 	%line{23} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern.osl:25
+# }
+	assign		$tmp2 b 	%line{25} %argrw{"wr"}
+	div		$tmp1 $tmp2 u 	%argrw{"wrr"}
+	assign		$tmp4 a 	%argrw{"wr"}
+	add		$tmp3 $tmp4 $tmp1 	%argrw{"wrr"}
+	assign		$tmp6 d 	%argrw{"wr"}
+	div		$tmp5 $tmp6 v 	%argrw{"wrr"}
+	assign		$tmp8 c 	%argrw{"wr"}
+	add		$tmp7 $tmp8 $tmp5 	%argrw{"wrr"}
+	add		$tmp9 $tmp7 u 	%argrw{"wrr"}
+	mul		$tmp10 e f 	%argrw{"wrr"}
+	assign		$tmp12 $tmp10 	%argrw{"wr"}
+	div		$tmp11 $tmp12 v 	%argrw{"wrr"}
+	mul		$tmp13 $tmp11 u 	%argrw{"wrr"}
+	vector		cout $tmp3 $tmp9 $tmp13 	%argrw{"wrrr"}
+	end

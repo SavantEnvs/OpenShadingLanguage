@@ -1,0 +1,118 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/regex-reg-u_subj_u_pattern_v_result.oso
+shader u_subj_u_pattern_vr
+oparam	vector	cout	0 0 0		%read{2147483647,-1} %write{38,38}
+global	point	P	%read{1,16} %write{2147483647,-1}
+global	float	u	%read{26,37} %write{2147483647,-1}
+global	float	v	%read{30,36} %write{2147483647,-1}
+local	string	u_subj	%read{19,24} %write{0,0}
+local	int	a	%read{27,27} %write{3,19}
+local	int	b	%read{25,25} %write{6,20}
+local	int	c	%read{31,31} %write{9,21}
+local	int	d	%read{29,29} %write{12,22}
+local	int	e	%read{34,34} %write{15,23}
+local	int	f	%read{34,34} %write{18,24}
+const	string	$const1	"electric blue"		%read{0,0} %write{2147483647,-1}
+temp	int	$tmp1	%read{3,3} %write{2,2}
+const	int	$const2	0		%read{1,16} %write{2147483647,-1}
+temp	float	$tmp2	%read{2,2} %write{1,1}
+const	int	$const3	-1		%read{3,18} %write{2147483647,-1}
+temp	int	$tmp3	%read{6,6} %write{5,5}
+temp	float	$tmp4	%read{5,5} %write{4,4}
+temp	int	$tmp5	%read{9,9} %write{8,8}
+temp	float	$tmp6	%read{8,8} %write{7,7}
+temp	int	$tmp7	%read{12,12} %write{11,11}
+temp	float	$tmp8	%read{11,11} %write{10,10}
+temp	int	$tmp9	%read{15,15} %write{14,14}
+temp	float	$tmp10	%read{14,14} %write{13,13}
+temp	int	$tmp11	%read{18,18} %write{17,17}
+temp	float	$tmp12	%read{17,17} %write{16,16}
+const	string	$const4	"ham"		%read{19,19} %write{2147483647,-1}
+const	string	$const5	"ue"		%read{20,20} %write{2147483647,-1}
+const	string	$const6	"$el"		%read{21,21} %write{2147483647,-1}
+const	string	$const7	"el[a-b]"		%read{22,22} %write{2147483647,-1}
+const	string	$const8	".*tric"		%read{23,23} %write{2147483647,-1}
+const	string	$const9	"blue"		%read{24,24} %write{2147483647,-1}
+temp	float	$tmp13	%read{28,28} %write{26,26}
+temp	float	$tmp14	%read{26,26} %write{25,25}
+temp	float	$tmp15	%read{38,38} %write{28,28}
+temp	float	$tmp16	%read{28,28} %write{27,27}
+temp	float	$tmp17	%read{32,32} %write{30,30}
+temp	float	$tmp18	%read{30,30} %write{29,29}
+temp	float	$tmp19	%read{33,33} %write{32,32}
+temp	float	$tmp20	%read{32,32} %write{31,31}
+temp	float	$tmp21	%read{38,38} %write{33,33}
+temp	int	$tmp22	%read{35,35} %write{34,34}
+temp	float	$tmp23	%read{37,37} %write{36,36}
+temp	float	$tmp24	%read{36,36} %write{35,35}
+temp	float	$tmp25	%read{38,38} %write{37,37}
+code ___main___
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:8
+#    
+	assign		u_subj $const1 	%filename{"testsuite/regex-reg/u_subj_u_pattern_v_result.osl"} %line{8} %argrw{"wr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:10
+#     int b = int(P[0])*-1;
+	compref		$tmp2 P $const2 	%line{10} %argrw{"wrr"}
+	assign		$tmp1 $tmp2 	%argrw{"wr"}
+	mul		a $tmp1 $const3 	%argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:11
+#     int c = int(P[0])*-1;
+	compref		$tmp4 P $const2 	%line{11} %argrw{"wrr"}
+	assign		$tmp3 $tmp4 	%argrw{"wr"}
+	mul		b $tmp3 $const3 	%argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:12
+#     int d = int(P[0])*-1;
+	compref		$tmp6 P $const2 	%line{12} %argrw{"wrr"}
+	assign		$tmp5 $tmp6 	%argrw{"wr"}
+	mul		c $tmp5 $const3 	%argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:13
+#     int e = int(P[0])*-1;
+	compref		$tmp8 P $const2 	%line{13} %argrw{"wrr"}
+	assign		$tmp7 $tmp8 	%argrw{"wr"}
+	mul		d $tmp7 $const3 	%argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:14
+#     int f = int(P[0])*-1;
+	compref		$tmp10 P $const2 	%line{14} %argrw{"wrr"}
+	assign		$tmp9 $tmp10 	%argrw{"wr"}
+	mul		e $tmp9 $const3 	%argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:15
+# 
+	compref		$tmp12 P $const2 	%line{15} %argrw{"wrr"}
+	assign		$tmp11 $tmp12 	%argrw{"wr"}
+	mul		f $tmp11 $const3 	%argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:17
+#     b =  regex_match (u_subj, "ue");  // should match
+	regex_match	a u_subj $const4 	%line{17} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:18
+#     c =  regex_match (u_subj, "$el");
+	regex_match	b u_subj $const5 	%line{18} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:19
+#     d =  regex_match (u_subj, "el[a-b]");
+	regex_match	c u_subj $const6 	%line{19} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:20
+#     e =  regex_match (u_subj, ".*tric");       // should match
+	regex_match	d u_subj $const7 	%line{20} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:21
+#     f =  regex_search (u_subj, "blue");
+	regex_match	e u_subj $const8 	%line{21} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:22
+# 
+	regex_search	f u_subj $const9 	%line{22} %argrw{"wrr"}
+# testsuite/regex-reg/u_subj_u_pattern_v_result.osl:24
+# }
+	assign		$tmp14 b 	%line{24} %argrw{"wr"}
+	div		$tmp13 $tmp14 u 	%argrw{"wrr"}
+	assign		$tmp16 a 	%argrw{"wr"}
+	add		$tmp15 $tmp16 $tmp13 	%argrw{"wrr"}
+	assign		$tmp18 d 	%argrw{"wr"}
+	div		$tmp17 $tmp18 v 	%argrw{"wrr"}
+	assign		$tmp20 c 	%argrw{"wr"}
+	add		$tmp19 $tmp20 $tmp17 	%argrw{"wrr"}
+	add		$tmp21 $tmp19 u 	%argrw{"wrr"}
+	mul		$tmp22 e f 	%argrw{"wrr"}
+	assign		$tmp24 $tmp22 	%argrw{"wr"}
+	div		$tmp23 $tmp24 v 	%argrw{"wrr"}
+	mul		$tmp25 $tmp23 u 	%argrw{"wrr"}
+	vector		cout $tmp15 $tmp21 $tmp25 	%argrw{"wrrr"}
+	end

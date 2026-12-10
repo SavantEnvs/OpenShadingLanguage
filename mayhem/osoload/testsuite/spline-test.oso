@@ -1,0 +1,401 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/spline-test.oso
+shader test
+oparam	color	Cspline	0 0 0		%read{40,40} %write{39,39} %derivs
+oparam	color	DxCspline	0 0 0		%read{2147483647,-1} %write{41,41}
+oparam	float	Fspline	0		%read{70,70} %write{69,69} %derivs
+oparam	float	DxFspline	0		%read{2147483647,-1} %write{71,71}
+oparam	float	NumKnots	0		%read{2147483647,-1} %write{72,72}
+global	float	u	%read{39,97} %write{2147483647,-1} %derivs
+global	float	v	%read{6,6} %write{2147483647,-1} %derivs
+local	string[5]	bases	%read{38,68} %write{0,0} %derivs
+local	color[5]	colors	%read{11,11} %write{1,5} %derivs
+local	color[13]	colknots	%read{39,39} %write{13,37} %derivs
+local	float[13]	fltknots	%read{69,72} %write{43,67} %derivs
+local	int	basis	%read{8,68} %write{7,10} %derivs
+local	color	knot_col	%read{12,36} %write{11,11} %derivs
+local	color[16]	___345_knots	%read{88,97} %write{75,96} %derivs
+local	int	___346_i	%read{75,85} %write{74,85} %derivs
+local	int	___347_i	%read{88,96} %write{87,96} %derivs
+local	color	___345_c	%read{98,149} %write{97,97} %derivs
+const	string[5]	$const1	"catmull-rom" "bezier" "bspline" "hermite" "linear" 		%read{0,0} %write{2147483647,-1}
+const	color	$const2	1 0 0		%read{1,1} %write{2147483647,-1}
+const	int	$const3	0		%read{1,154} %write{2147483647,-1}
+const	color	$const4	0 1 0		%read{2,2} %write{2147483647,-1}
+const	int	$const5	1		%read{2,142} %write{2147483647,-1}
+const	color	$const6	0 0 1		%read{3,3} %write{2147483647,-1}
+const	int	$const7	2		%read{3,149} %write{2147483647,-1}
+const	color	$const8	1 1 0		%read{4,4} %write{2147483647,-1}
+const	int	$const9	3		%read{4,81} %write{2147483647,-1}
+const	color	$const10	1 0 1		%read{5,5} %write{2147483647,-1}
+const	int	$const11	4		%read{5,97} %write{2147483647,-1}
+const	float	$const12	5		%read{6,6} %write{2147483647,-1}
+temp	float	$tmp6	%read{7,7} %write{6,6} %derivs
+const	int	$const13	5		%read{8,53} %write{2147483647,-1}
+temp	int	$tmp7	%read{9,9} %write{8,8}
+const	float	$const14	0		%read{12,66} %write{2147483647,-1}
+temp	color	$tmp8	%read{13,13} %write{12,12} %derivs
+temp	color	$tmp9	%read{15,15} %write{14,14} %derivs
+const	float	$const15	1		%read{16,62} %write{2147483647,-1}
+temp	color	$tmp10	%read{17,17} %write{16,16} %derivs
+temp	color	$tmp11	%read{19,19} %write{18,18} %derivs
+temp	color	$tmp12	%read{21,21} %write{20,20} %derivs
+const	float	$const16	0.5		%read{22,56} %write{2147483647,-1}
+temp	color	$tmp13	%read{23,23} %write{22,22} %derivs
+temp	color	$tmp14	%read{25,25} %write{24,24} %derivs
+const	int	$const17	6		%read{25,55} %write{2147483647,-1}
+temp	color	$tmp15	%read{27,27} %write{26,26} %derivs
+const	int	$const18	7		%read{27,57} %write{2147483647,-1}
+temp	color	$tmp16	%read{29,29} %write{28,28} %derivs
+const	int	$const19	8		%read{29,59} %write{2147483647,-1}
+temp	color	$tmp17	%read{31,31} %write{30,30} %derivs
+const	int	$const20	9		%read{31,61} %write{2147483647,-1}
+temp	color	$tmp18	%read{33,33} %write{32,32} %derivs
+const	int	$const21	10		%read{33,63} %write{2147483647,-1}
+temp	color	$tmp19	%read{35,35} %write{34,34} %derivs
+const	int	$const22	11		%read{35,65} %write{2147483647,-1}
+temp	color	$tmp20	%read{37,37} %write{36,36} %derivs
+const	int	$const23	12		%read{37,67} %write{2147483647,-1}
+temp	string	$tmp21	%read{39,39} %write{38,38} %derivs
+const	float	$const24	100		%read{41,71} %write{2147483647,-1}
+temp	color	$tmp22	%read{41,41} %write{40,40}
+temp	float	$tmp23	%read{43,43} %write{42,42} %derivs
+temp	float	$tmp24	%read{45,45} %write{44,44} %derivs
+temp	float	$tmp25	%read{47,47} %write{46,46} %derivs
+temp	float	$tmp26	%read{49,49} %write{48,48} %derivs
+temp	float	$tmp27	%read{51,51} %write{50,50} %derivs
+temp	float	$tmp28	%read{53,53} %write{52,52} %derivs
+temp	float	$tmp29	%read{55,55} %write{54,54} %derivs
+temp	float	$tmp30	%read{57,57} %write{56,56} %derivs
+temp	float	$tmp31	%read{59,59} %write{58,58} %derivs
+temp	float	$tmp32	%read{61,61} %write{60,60} %derivs
+temp	float	$tmp33	%read{63,63} %write{62,62} %derivs
+temp	float	$tmp34	%read{65,65} %write{64,64} %derivs
+temp	float	$tmp35	%read{67,67} %write{66,66} %derivs
+temp	string	$tmp36	%read{69,69} %write{68,68} %derivs
+temp	float	$tmp37	%read{71,71} %write{70,70}
+const	string	$const25	"linear"		%read{72,97} %write{2147483647,-1}
+temp	int	$tmp38	%read{75,85} %write{75,85}
+temp	int	$tmp39	%read{73,85} %write{74,85}
+temp	color	$tmp40	%read{75,85} %write{75,85} %derivs
+temp	int	$tmp41	%read{75,85} %write{75,85} %derivs
+temp	float	$tmp42	%read{75,85} %write{75,85} %derivs
+temp	int	$tmp43	%read{75,85} %write{75,85} %derivs
+temp	float	$tmp44	%read{75,85} %write{75,85} %derivs
+temp	int	$tmp45	%read{75,85} %write{75,85} %derivs
+temp	float	$tmp46	%read{75,85} %write{75,85} %derivs
+temp	int	$tmp47	%read{88,96} %write{88,96}
+temp	int	$tmp48	%read{88,96} %write{88,96}
+temp	int	$tmp49	%read{86,96} %write{87,96}
+temp	color	$tmp50	%read{88,96} %write{88,96} %derivs
+const	float	$const26	1e+09		%read{91,93} %write{2147483647,-1}
+temp	float	$tmp51	%read{88,96} %write{88,96} %derivs
+temp	float	$tmp52	%read{88,96} %write{88,96} %derivs
+temp	float	$tmp53	%read{88,96} %write{88,96} %derivs
+temp	float	$tmp54	%read{99,99} %write{98,98}
+const	float	$const27	2		%read{99,151} %write{2147483647,-1}
+temp	int	$tmp55	%read{100,100} %write{99,99}
+temp	int	$tmp56	%read{101,106} %write{100,105}
+temp	float	$tmp57	%read{103,103} %write{102,102}
+temp	int	$tmp58	%read{104,104} %write{103,103}
+temp	int	$tmp59	%read{105,105} %write{104,104}
+temp	int	$tmp60	%read{107,112} %write{106,111}
+temp	float	$tmp61	%read{109,109} %write{108,108}
+temp	int	$tmp62	%read{110,110} %write{109,109}
+temp	int	$tmp63	%read{111,111} %write{110,110}
+temp	int	$tmp64	%read{113,119} %write{112,118}
+temp	float	$tmp65	%read{116,116} %write{115,115}
+temp	float	$tmp66	%read{115,115} %write{114,114} %derivs
+temp	int	$tmp67	%read{117,117} %write{116,116}
+temp	int	$tmp68	%read{118,118} %write{117,117}
+temp	int	$tmp69	%read{120,126} %write{119,125}
+temp	float	$tmp70	%read{123,123} %write{122,122}
+temp	float	$tmp71	%read{122,122} %write{121,121} %derivs
+temp	int	$tmp72	%read{124,124} %write{123,123}
+temp	int	$tmp73	%read{125,125} %write{124,124}
+temp	int	$tmp74	%read{127,133} %write{126,132}
+temp	float	$tmp75	%read{130,130} %write{129,129}
+temp	float	$tmp76	%read{129,129} %write{128,128} %derivs
+temp	int	$tmp77	%read{131,131} %write{130,130}
+temp	int	$tmp78	%read{132,132} %write{131,131}
+temp	int	$tmp79	%read{134,140} %write{133,139}
+temp	float	$tmp80	%read{137,137} %write{136,136}
+temp	float	$tmp81	%read{136,136} %write{135,135} %derivs
+temp	int	$tmp82	%read{138,138} %write{137,137}
+temp	int	$tmp83	%read{139,139} %write{138,138}
+temp	int	$tmp84	%read{141,147} %write{140,146}
+temp	float	$tmp85	%read{144,144} %write{143,143}
+temp	float	$tmp86	%read{143,143} %write{142,142} %derivs
+temp	int	$tmp87	%read{145,145} %write{144,144}
+temp	int	$tmp88	%read{146,146} %write{145,145}
+temp	int	$tmp89	%read{148,154} %write{147,153}
+temp	float	$tmp90	%read{151,151} %write{150,150}
+temp	float	$tmp91	%read{150,150} %write{149,149} %derivs
+temp	int	$tmp92	%read{152,152} %write{151,151}
+temp	int	$tmp93	%read{153,153} %write{152,152}
+temp	int	$tmp94	%read{155,155} %write{154,154}
+const	string	$const28	"Hey, found a bad value!\n"		%read{156,156} %write{2147483647,-1}
+code ___main___
+# testsuite/spline/test.osl:10
+#    color  colors[5] = { color(1,0,0),
+	assign		bases $const1 	%filename{"testsuite/spline/test.osl"} %line{10} %argrw{"wr"}
+# testsuite/spline/test.osl:11
+#                         color(0,1,0),
+	aassign		colors $const3 $const2 	%line{11} %argrw{"wrr"}
+	aassign		colors $const5 $const4 	%argrw{"wrr"}
+	aassign		colors $const7 $const6 	%argrw{"wrr"}
+	aassign		colors $const9 $const8 	%argrw{"wrr"}
+	aassign		colors $const11 $const10 	%argrw{"wrr"}
+# testsuite/spline/test.osl:21
+#    if (basis >= 5) basis = 4;
+	mul		$tmp6 v $const12 	%line{21} %argrw{"wrr"}
+	assign		basis $tmp6 	%argrw{"wr"}
+# testsuite/spline/test.osl:22
+# 
+	ge		$tmp7 basis $const13 	%line{22} %argrw{"wrr"}
+	if		$tmp7 11 11 	%argrw{"r"}
+	assign		basis $const11 	%argrw{"wr"}
+# testsuite/spline/test.osl:24
+# 
+	aref		knot_col colors basis 	%line{24} %argrw{"wrr"}
+# testsuite/spline/test.osl:26
+#    colknots[ 1] =  0.0*knot_col;
+	mul		$tmp8 $const14 knot_col 	%line{26} %argrw{"wrr"}
+	aassign		colknots $const3 $tmp8 	%argrw{"wrr"}
+# testsuite/spline/test.osl:27
+#    colknots[ 2] =  1.0*knot_col;
+	mul		$tmp9 $const14 knot_col 	%line{27} %argrw{"wrr"}
+	aassign		colknots $const5 $tmp9 	%argrw{"wrr"}
+# testsuite/spline/test.osl:28
+#    colknots[ 3] =  1.0*knot_col;
+	mul		$tmp10 $const15 knot_col 	%line{28} %argrw{"wrr"}
+	aassign		colknots $const7 $tmp10 	%argrw{"wrr"}
+# testsuite/spline/test.osl:29
+#    colknots[ 4] =  1.0*knot_col;
+	mul		$tmp11 $const15 knot_col 	%line{29} %argrw{"wrr"}
+	aassign		colknots $const9 $tmp11 	%argrw{"wrr"}
+# testsuite/spline/test.osl:30
+#    colknots[ 5] =  0.5*knot_col;
+	mul		$tmp12 $const15 knot_col 	%line{30} %argrw{"wrr"}
+	aassign		colknots $const11 $tmp12 	%argrw{"wrr"}
+# testsuite/spline/test.osl:31
+#    colknots[ 6] =  0.5*knot_col;
+	mul		$tmp13 $const16 knot_col 	%line{31} %argrw{"wrr"}
+	aassign		colknots $const13 $tmp13 	%argrw{"wrr"}
+# testsuite/spline/test.osl:32
+#    colknots[ 7] =  0.5*knot_col;
+	mul		$tmp14 $const16 knot_col 	%line{32} %argrw{"wrr"}
+	aassign		colknots $const17 $tmp14 	%argrw{"wrr"}
+# testsuite/spline/test.osl:33
+#    colknots[ 8] =  1.0*knot_col;
+	mul		$tmp15 $const16 knot_col 	%line{33} %argrw{"wrr"}
+	aassign		colknots $const18 $tmp15 	%argrw{"wrr"}
+# testsuite/spline/test.osl:34
+#    colknots[ 9] =  1.0*knot_col;
+	mul		$tmp16 $const15 knot_col 	%line{34} %argrw{"wrr"}
+	aassign		colknots $const19 $tmp16 	%argrw{"wrr"}
+# testsuite/spline/test.osl:35
+#    colknots[10] =  1.0*knot_col;
+	mul		$tmp17 $const15 knot_col 	%line{35} %argrw{"wrr"}
+	aassign		colknots $const20 $tmp17 	%argrw{"wrr"}
+# testsuite/spline/test.osl:36
+#    colknots[11] =  0.0*knot_col;
+	mul		$tmp18 $const15 knot_col 	%line{36} %argrw{"wrr"}
+	aassign		colknots $const21 $tmp18 	%argrw{"wrr"}
+# testsuite/spline/test.osl:37
+#    colknots[12] =  0.0*knot_col;
+	mul		$tmp19 $const14 knot_col 	%line{37} %argrw{"wrr"}
+	aassign		colknots $const22 $tmp19 	%argrw{"wrr"}
+# testsuite/spline/test.osl:38
+# 
+	mul		$tmp20 $const14 knot_col 	%line{38} %argrw{"wrr"}
+	aassign		colknots $const23 $tmp20 	%argrw{"wrr"}
+# testsuite/spline/test.osl:40
+#    DxCspline = 100.0*Dx(Cspline);
+	aref		$tmp21 bases basis 	%line{40} %argrw{"wrr"}
+	spline		Cspline $tmp21 u colknots 	%argrw{"wrrr"}
+# testsuite/spline/test.osl:41
+# 
+	Dx		$tmp22 Cspline 	%line{41} %argrw{"wr"} %argderivs{1}
+	mul		DxCspline $const24 $tmp22 	%argrw{"wrr"}
+# testsuite/spline/test.osl:43
+#    fltknots[ 1] =  0.0*u;
+	mul		$tmp23 $const14 u 	%line{43} %argrw{"wrr"}
+	aassign		fltknots $const3 $tmp23 	%argrw{"wrr"}
+# testsuite/spline/test.osl:44
+#    fltknots[ 2] =  1.0*u;
+	mul		$tmp24 $const14 u 	%line{44} %argrw{"wrr"}
+	aassign		fltknots $const5 $tmp24 	%argrw{"wrr"}
+# testsuite/spline/test.osl:45
+#    fltknots[ 3] =  1.0*u;
+	mul		$tmp25 $const15 u 	%line{45} %argrw{"wrr"}
+	aassign		fltknots $const7 $tmp25 	%argrw{"wrr"}
+# testsuite/spline/test.osl:46
+#    fltknots[ 4] =  1.0*u;
+	mul		$tmp26 $const15 u 	%line{46} %argrw{"wrr"}
+	aassign		fltknots $const9 $tmp26 	%argrw{"wrr"}
+# testsuite/spline/test.osl:47
+#    fltknots[ 5] =  0.5*u;
+	mul		$tmp27 $const15 u 	%line{47} %argrw{"wrr"}
+	aassign		fltknots $const11 $tmp27 	%argrw{"wrr"}
+# testsuite/spline/test.osl:48
+#    fltknots[ 6] =  0.5*u;
+	mul		$tmp28 $const16 u 	%line{48} %argrw{"wrr"}
+	aassign		fltknots $const13 $tmp28 	%argrw{"wrr"}
+# testsuite/spline/test.osl:49
+#    fltknots[ 7] =  0.5*u;
+	mul		$tmp29 $const16 u 	%line{49} %argrw{"wrr"}
+	aassign		fltknots $const17 $tmp29 	%argrw{"wrr"}
+# testsuite/spline/test.osl:50
+#    fltknots[ 8] =  1.0*u;
+	mul		$tmp30 $const16 u 	%line{50} %argrw{"wrr"}
+	aassign		fltknots $const18 $tmp30 	%argrw{"wrr"}
+# testsuite/spline/test.osl:51
+#    fltknots[ 9] =  1.0*u;
+	mul		$tmp31 $const15 u 	%line{51} %argrw{"wrr"}
+	aassign		fltknots $const19 $tmp31 	%argrw{"wrr"}
+# testsuite/spline/test.osl:52
+#    fltknots[10] =  1.0*u;
+	mul		$tmp32 $const15 u 	%line{52} %argrw{"wrr"}
+	aassign		fltknots $const20 $tmp32 	%argrw{"wrr"}
+# testsuite/spline/test.osl:53
+#    fltknots[11] =  0.0*u;
+	mul		$tmp33 $const15 u 	%line{53} %argrw{"wrr"}
+	aassign		fltknots $const21 $tmp33 	%argrw{"wrr"}
+# testsuite/spline/test.osl:54
+#    fltknots[12] =  0.0*u;
+	mul		$tmp34 $const14 u 	%line{54} %argrw{"wrr"}
+	aassign		fltknots $const22 $tmp34 	%argrw{"wrr"}
+# testsuite/spline/test.osl:55
+# 
+	mul		$tmp35 $const14 u 	%line{55} %argrw{"wrr"}
+	aassign		fltknots $const23 $tmp35 	%argrw{"wrr"}
+# testsuite/spline/test.osl:57
+#    DxFspline = 100.0*Dx(Fspline);
+	aref		$tmp36 bases basis 	%line{57} %argrw{"wrr"}
+	spline		Fspline $tmp36 u fltknots 	%argrw{"wrrr"}
+# testsuite/spline/test.osl:58
+# 
+	Dx		$tmp37 Fspline 	%line{58} %argrw{"wr"} %argderivs{1}
+	mul		DxFspline $const24 $tmp37 	%argrw{"wrr"}
+# testsuite/spline/test.osl:60
+#    
+	spline		NumKnots $const25 u $const11 fltknots 	%line{60} %argrw{"wrrrr"}
+# testsuite/spline/test.osl:69
+#             knots[i] = color (i/3, i/3, i/3);
+	for		$tmp39 75 77 85 86 	%line{69} %argrw{"r"}
+	assign		___346_i $const3 	%argrw{"wr"}
+	lt		$tmp38 ___346_i $const11 	%argrw{"wrr"}
+	neq		$tmp39 $tmp38 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:70
+#         for (int i = 4; i < arraylength(knots); ++i)
+	div		$tmp41 ___346_i $const9 	%line{70} %argrw{"wrr"}
+	assign		$tmp42 $tmp41 	%argrw{"wr"}
+	div		$tmp43 ___346_i $const9 	%argrw{"wrr"}
+	assign		$tmp44 $tmp43 	%argrw{"wr"}
+	div		$tmp45 ___346_i $const9 	%argrw{"wrr"}
+	assign		$tmp46 $tmp45 	%argrw{"wr"}
+	color		$tmp40 $tmp42 $tmp44 $tmp46 	%argrw{"wrrr"}
+	aassign		___345_knots ___346_i $tmp40 	%argrw{"wrr"}
+# testsuite/spline/test.osl:69
+#             knots[i] = color (i/3, i/3, i/3);
+	add		___346_i ___346_i $const5 	%line{69} %argrw{"wrr"}
+# testsuite/spline/test.osl:71
+#             knots[i] = color(u*1.0e9, u*1.0e9, u*1.0e9);
+	for		$tmp49 88 91 96 97 	%line{71} %argrw{"r"}
+	assign		___347_i $const11 	%argrw{"wr"}
+	arraylength	$tmp47 ___345_knots 	%argrw{"wr"}
+	lt		$tmp48 ___347_i $tmp47 	%argrw{"wrr"}
+	neq		$tmp49 $tmp48 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:72
+#         color c = spline ("linear", u, 4, knots);
+	mul		$tmp51 u $const26 	%line{72} %argrw{"wrr"}
+	mul		$tmp52 u $const26 	%argrw{"wrr"}
+	mul		$tmp53 u $const26 	%argrw{"wrr"}
+	color		$tmp50 $tmp51 $tmp52 $tmp53 	%argrw{"wrrr"}
+	aassign		___345_knots ___347_i $tmp50 	%argrw{"wrr"}
+# testsuite/spline/test.osl:71
+#             knots[i] = color(u*1.0e9, u*1.0e9, u*1.0e9);
+	add		___347_i ___347_i $const5 	%line{71} %argrw{"wrr"}
+# testsuite/spline/test.osl:73
+#         if (! (c[0] < 2.0 && c[1] < 2.0 && c[2] < 2.0 &&
+	spline		___345_c $const25 u $const11 ___345_knots 	%line{73} %argrw{"wrrrr"}
+# testsuite/spline/test.osl:74
+#                Dx(c[0]) < 2.0 && Dx(c[1]) < 2.0 && Dx(c[2]) < 2.0 &&
+	compref		$tmp54 ___345_c $const3 	%line{74} %argrw{"wrr"}
+	lt		$tmp55 $tmp54 $const27 	%argrw{"wrr"}
+	neq		$tmp56 $tmp55 $const3 	%argrw{"wrr"}
+	if		$tmp56 106 106 	%argrw{"r"}
+	compref		$tmp57 ___345_c $const5 	%argrw{"wrr"}
+	lt		$tmp58 $tmp57 $const27 	%argrw{"wrr"}
+	neq		$tmp59 $tmp58 $const3 	%argrw{"wrr"}
+	assign		$tmp56 $tmp59 	%argrw{"wr"}
+	neq		$tmp60 $tmp56 $const3 	%argrw{"wrr"}
+	if		$tmp60 112 112 	%argrw{"r"}
+	compref		$tmp61 ___345_c $const7 	%argrw{"wrr"}
+	lt		$tmp62 $tmp61 $const27 	%argrw{"wrr"}
+	neq		$tmp63 $tmp62 $const3 	%argrw{"wrr"}
+	assign		$tmp60 $tmp63 	%argrw{"wr"}
+	neq		$tmp64 $tmp60 $const3 	%argrw{"wrr"}
+	if		$tmp64 119 119 	%argrw{"r"}
+# testsuite/spline/test.osl:75
+#                Dy(c[0]) < 2.0 && Dy(c[1]) < 2.0 && Dy(c[2]) < 2.0))
+	compref		$tmp66 ___345_c $const3 	%line{75} %argrw{"wrr"}
+	Dx		$tmp65 $tmp66 	%argrw{"wr"} %argderivs{1}
+	lt		$tmp67 $tmp65 $const27 	%argrw{"wrr"}
+	neq		$tmp68 $tmp67 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:74
+#                Dx(c[0]) < 2.0 && Dx(c[1]) < 2.0 && Dx(c[2]) < 2.0 &&
+	assign		$tmp64 $tmp68 	%line{74} %argrw{"wr"}
+	neq		$tmp69 $tmp64 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:75
+#                Dy(c[0]) < 2.0 && Dy(c[1]) < 2.0 && Dy(c[2]) < 2.0))
+	if		$tmp69 126 126 	%line{75} %argrw{"r"}
+	compref		$tmp71 ___345_c $const5 	%argrw{"wrr"}
+	Dx		$tmp70 $tmp71 	%argrw{"wr"} %argderivs{1}
+	lt		$tmp72 $tmp70 $const27 	%argrw{"wrr"}
+	neq		$tmp73 $tmp72 $const3 	%argrw{"wrr"}
+	assign		$tmp69 $tmp73 	%argrw{"wr"}
+	neq		$tmp74 $tmp69 $const3 	%argrw{"wrr"}
+	if		$tmp74 133 133 	%argrw{"r"}
+	compref		$tmp76 ___345_c $const7 	%argrw{"wrr"}
+	Dx		$tmp75 $tmp76 	%argrw{"wr"} %argderivs{1}
+	lt		$tmp77 $tmp75 $const27 	%argrw{"wrr"}
+	neq		$tmp78 $tmp77 $const3 	%argrw{"wrr"}
+	assign		$tmp74 $tmp78 	%argrw{"wr"}
+	neq		$tmp79 $tmp74 $const3 	%argrw{"wrr"}
+	if		$tmp79 140 140 	%argrw{"r"}
+# testsuite/spline/test.osl:76
+#             printf ("Hey, found a bad value!\n");
+	compref		$tmp81 ___345_c $const3 	%line{76} %argrw{"wrr"}
+	Dy		$tmp80 $tmp81 	%argrw{"wr"} %argderivs{1}
+	lt		$tmp82 $tmp80 $const27 	%argrw{"wrr"}
+	neq		$tmp83 $tmp82 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:75
+#                Dy(c[0]) < 2.0 && Dy(c[1]) < 2.0 && Dy(c[2]) < 2.0))
+	assign		$tmp79 $tmp83 	%line{75} %argrw{"wr"}
+	neq		$tmp84 $tmp79 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:76
+#             printf ("Hey, found a bad value!\n");
+	if		$tmp84 147 147 	%line{76} %argrw{"r"}
+	compref		$tmp86 ___345_c $const5 	%argrw{"wrr"}
+	Dy		$tmp85 $tmp86 	%argrw{"wr"} %argderivs{1}
+	lt		$tmp87 $tmp85 $const27 	%argrw{"wrr"}
+	neq		$tmp88 $tmp87 $const3 	%argrw{"wrr"}
+	assign		$tmp84 $tmp88 	%argrw{"wr"}
+	neq		$tmp89 $tmp84 $const3 	%argrw{"wrr"}
+	if		$tmp89 154 154 	%argrw{"r"}
+	compref		$tmp91 ___345_c $const7 	%argrw{"wrr"}
+	Dy		$tmp90 $tmp91 	%argrw{"wr"} %argderivs{1}
+	lt		$tmp92 $tmp90 $const27 	%argrw{"wrr"}
+	neq		$tmp93 $tmp92 $const3 	%argrw{"wrr"}
+	assign		$tmp89 $tmp93 	%argrw{"wr"}
+	eq		$tmp94 $tmp89 $const3 	%argrw{"wrr"}
+# testsuite/spline/test.osl:74
+#                Dx(c[0]) < 2.0 && Dx(c[1]) < 2.0 && Dx(c[2]) < 2.0 &&
+	if		$tmp94 157 157 	%line{74} %argrw{"r"}
+# testsuite/spline/test.osl:77
+#     }
+	printf		$const28 	%line{77} %argrw{"r"}
+	end

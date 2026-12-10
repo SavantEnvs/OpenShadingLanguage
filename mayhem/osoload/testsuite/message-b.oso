@@ -1,0 +1,156 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/message-b.oso
+shader b
+param	float	f_in	41		%read{2,2} %write{2147483647,-1}
+param	color	c_in	42 42 42		%read{2,2} %write{2147483647,-1}
+param	float	dummy	0		%read{0,0} %write{2147483647,-1}
+global	normal	N	%read{28,28} %write{2147483647,-1}
+global	closure color	Ci	%read{13,13} %write{12,38}
+local	color	foo	%read{5,5} %write{3,4}
+local	int	result	%read{5,10} %write{4,15}
+local	float	bar	%read{8,10} %write{6,11}
+local	float[4]	array	%read{16,19} %write{14,15}
+local	int	c	%read{35,35} %write{21,30}
+local	closure color	diff	%read{38,38} %write{31,33}
+const	string	$const1	"dummy = %g, force connection with optimization\n"		%read{0,0} %write{2147483647,-1}
+const	string	$const2	"wrong_direction_test"		%read{1,1} %write{2147483647,-1}
+const	int	$const3	3		%read{1,32} %write{2147483647,-1}
+const	string	$const4	"b: f_in = %g, c_in = %g\n"		%read{2,2} %write{2147483647,-1}
+const	int	$const5	0		%read{3,31} %write{2147483647,-1}
+const	string	$const6	"foo"		%read{4,9} %write{2147483647,-1}
+const	string	$const7	"b: retrieved message 'foo', result = %d, foo = %g\n"		%read{5,5} %write{2147483647,-1}
+const	string	$const8	"bar"		%read{7,11} %write{2147483647,-1}
+const	string	$const9	"b: retrieved bogus message 'bar', result = %d, bar = %g\n"		%read{8,8} %write{2147483647,-1}
+const	string	$const10	"b: retrieved message 'foo' with wrong type, result = %d, foo = %g\n"		%read{10,10} %write{2147483647,-1}
+const	string	$const11	"cc"		%read{12,12} %write{2147483647,-1}
+const	string	$const12	"b: retrieved message 'cc' into Ci: %s\n"		%read{13,13} %write{2147483647,-1}
+const	float[4]	$const13	0 0 0 0 		%read{14,14} %write{2147483647,-1}
+const	string	$const14	"array"		%read{15,15} %write{2147483647,-1}
+const	string	$const15	"b: retrieved message 'array' to { %g %g %g %g }\n"		%read{20,20} %write{2147483647,-1}
+temp	float	$tmp1	%read{20,20} %write{16,16}
+const	int	$const16	1		%read{17,17} %write{2147483647,-1}
+temp	float	$tmp2	%read{20,20} %write{17,17}
+const	int	$const17	2		%read{18,18} %write{2147483647,-1}
+temp	float	$tmp3	%read{20,20} %write{18,18}
+temp	float	$tmp4	%read{20,20} %write{19,19}
+temp	int	$tmp5	%read{2147483647,-1} %write{22,22}
+const	string	$const18	"already_queried"		%read{22,23} %write{2147483647,-1}
+const	string	$const19	"message_on_same_layer"		%read{24,25} %write{2147483647,-1}
+temp	int	$tmp6	%read{2147483647,-1} %write{25,25}
+const	string	$const20	"set_twice"		%read{26,27} %write{2147483647,-1}
+const	int	$const21	4		%read{27,27} %write{2147483647,-1}
+const	string	$const22	"set_closure_get_int"		%read{29,30} %write{2147483647,-1}
+temp	closure color	$tmp7	%read{29,29} %write{28,28}
+const	string	$const23	"diffuse"		%read{28,28} %write{2147483647,-1}
+temp	int	$tmp8	%read{2147483647,-1} %write{30,30}
+const	string	$const24	"get_int_set_closure"		%read{32,33} %write{2147483647,-1}
+temp	int	$tmp9	%read{2147483647,-1} %write{33,33}
+temp	closure color	$tmp10	%read{37,37} %write{34,34}
+const	string	$const25	"emission"		%read{34,34} %write{2147483647,-1}
+temp	float	$tmp11	%read{37,37} %write{36,36}
+temp	float	$tmp12	%read{36,36} %write{35,35}
+temp	closure color	$tmp13	%read{38,38} %write{37,37}
+code ___main___
+# testsuite/message/b.osl:11
+# 
+	printf		$const1 dummy 	%filename{"testsuite/message/b.osl"} %line{11} %argrw{"rr"}
+# testsuite/message/b.osl:14
+# 
+	setmessage	$const2 $const3 	%line{14} %argrw{"rr"}
+# testsuite/message/b.osl:16
+# 
+	printf		$const4 f_in c_in 	%line{16} %argrw{"rrr"}
+# testsuite/message/b.osl:18
+#     int result = getmessage ("foo", foo);
+	assign		foo $const5 	%line{18} %argrw{"wr"}
+# testsuite/message/b.osl:19
+#     printf ("b: retrieved message 'foo', result = %d, foo = %g\n",
+	getmessage	result $const6 foo 	%line{19} %argrw{"wrw"}
+# testsuite/message/b.osl:20
+#             result, foo);
+	printf		$const7 result foo 	%line{20} %argrw{"rrr"}
+# testsuite/message/b.osl:23
+#     result = getmessage ("bar", bar);
+	assign		bar $const5 	%line{23} %argrw{"wr"}
+# testsuite/message/b.osl:24
+#     printf ("b: retrieved bogus message 'bar', result = %d, bar = %g\n",
+	getmessage	result $const8 bar 	%line{24} %argrw{"wrw"}
+# testsuite/message/b.osl:25
+#             result, bar);
+	printf		$const9 result bar 	%line{25} %argrw{"rrr"}
+# testsuite/message/b.osl:28
+#     printf ("b: retrieved message 'foo' with wrong type, result = %d, foo = %g\n",
+	getmessage	result $const6 bar 	%line{28} %argrw{"wrw"}
+# testsuite/message/b.osl:29
+#             result, bar);
+	printf		$const10 result bar 	%line{29} %argrw{"rrr"}
+# testsuite/message/b.osl:31
+# 
+	getmessage	result $const8 bar 	%line{31} %argrw{"wrw"}
+# testsuite/message/b.osl:33
+#     printf ("b: retrieved message 'cc' into Ci: %s\n", Ci);
+	getmessage	result $const11 Ci 	%line{33} %argrw{"wrw"}
+# testsuite/message/b.osl:34
+# 
+	printf		$const12 Ci 	%line{34} %argrw{"rr"}
+# testsuite/message/b.osl:36
+#     result = getmessage ("array", array);
+	assign		array $const13 	%line{36} %argrw{"wr"}
+# testsuite/message/b.osl:37
+#     printf ("b: retrieved message 'array' to { %g %g %g %g }\n",
+	getmessage	result $const14 array 	%line{37} %argrw{"wrw"}
+# testsuite/message/b.osl:39
+# 
+	aref		$tmp1 array $const5 	%line{39} %argrw{"wrr"}
+	aref		$tmp2 array $const16 	%argrw{"wrr"}
+	aref		$tmp3 array $const17 	%argrw{"wrr"}
+	aref		$tmp4 array $const3 	%argrw{"wrr"}
+# testsuite/message/b.osl:38
+#             array[0], array[1], array[2], array[3]);
+	printf		$const15 $tmp1 $tmp2 $tmp3 $tmp4 	%line{38} %argrw{"rrrrr"}
+# testsuite/message/b.osl:42
+#     getmessage("already_queried", c);
+	assign		c $const5 	%line{42} %argrw{"wr"}
+# testsuite/message/b.osl:43
+#     setmessage("already_queried", 3);     // try to set a message the shader thinks does not exist 
+	getmessage	$tmp5 $const18 c 	%line{43} %argrw{"wrw"}
+# testsuite/message/b.osl:44
+#  
+	setmessage	$const18 $const3 	%line{44} %argrw{"rr"}
+# testsuite/message/b.osl:46
+#     getmessage("message_on_same_layer", c);  // try to pass a message within a single layer
+	setmessage	$const19 $const3 	%line{46} %argrw{"rr"}
+# testsuite/message/b.osl:47
+# 
+	getmessage	$tmp6 $const19 c 	%line{47} %argrw{"wrw"}
+# testsuite/message/b.osl:49
+#     setmessage("set_twice", 4);           // should fail
+	setmessage	$const20 $const3 	%line{49} %argrw{"rr"}
+# testsuite/message/b.osl:50
+# 
+	setmessage	$const20 $const21 	%line{50} %argrw{"rr"}
+# testsuite/message/b.osl:52
+#     getmessage("set_closure_get_int", c);          // should be a type mismatch error (source was a closure)
+	closure		$tmp7 $const23 N 	%line{52} %argrw{"wrr"}
+	setmessage	$const22 $tmp7 	%argrw{"rr"}
+# testsuite/message/b.osl:53
+# 
+	getmessage	$tmp8 $const22 c 	%line{53} %argrw{"wrw"}
+# testsuite/message/b.osl:55
+#     setmessage("get_int_set_closure", 3);
+	assign		diff $const5 	%line{55} %argrw{"wr"}
+# testsuite/message/b.osl:56
+#     getmessage("get_int_set_closure", diff);       // should be a type mismatch error (destination was a closure)
+	setmessage	$const24 $const3 	%line{56} %argrw{"rr"}
+# testsuite/message/b.osl:57
+# 
+	getmessage	$tmp9 $const24 diff 	%line{57} %argrw{"wrw"}
+# testsuite/message/b.osl:59
+# }
+	closure		$tmp10 $const25 	%line{59} %argrw{"wr"}
+	assign		$tmp12 c 	%argrw{"wr"}
+	assign		$tmp11 $tmp12 	%argrw{"wr"}
+	mul		$tmp13 $tmp10 $tmp11 	%argrw{"wrr"}
+	add		Ci $tmp13 diff 	%argrw{"wrr"}
+	end

@@ -1,0 +1,9 @@
+project: savantenvs/OpenShadingLanguage
+target: groupspec
+cmds:
+  - cmd: /mayhem/fuzz_groupspec
+    libfuzzer: true
+    timeout: 10
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/groupspec/testsuite

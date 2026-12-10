@@ -1,0 +1,10 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/oslinfo-arrayparams-arrayparams.oso
+surface arrayparams
+param	float[1]	farrayparam	1		%read{2147483647,-1} %write{2147483647,-1}
+param	float[]	farrayparamunsized	7 8 9		%read{2147483647,-1} %write{2147483647,-1}
+param	vector[3]	varrayparam	1 2 3 4 5 6 7 8 9		%read{2147483647,-1} %write{2147483647,-1}
+param	vector[]	varrayparamunsized	1 1 1 2 2 2 3 3 3 3 2 1		%read{2147483647,-1} %write{2147483647,-1}
+code ___main___
+	end

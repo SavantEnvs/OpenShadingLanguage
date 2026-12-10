@@ -1,0 +1,233 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/struct-test.oso
+shader test
+param	struct Astruct	aparam			%read{2147483647,-1} %write{2147483647,-1} %struct{"Astruct"} %structfields{f,i,p,s} %structfieldtypes{"fips"} %structnfields{4}
+param	float	aparam.f	1		%read{13,13} %write{2147483647,-1} %mystruct{aparam} %mystructfield{0}
+param	int	aparam.i	0		%read{13,13} %write{2147483647,-1} %mystruct{aparam} %mystructfield{1}
+param	point	aparam.p	3 4 5		%read{13,13} %write{2147483647,-1} %mystruct{aparam} %mystructfield{2}
+param	string	aparam.s	"foo!"		%read{13,13} %write{2147483647,-1} %mystruct{aparam} %mystructfield{3}
+param	struct Bstruct	eparam			%read{2147483647,-1} %write{2147483647,-1} %struct{"Bstruct"} %structfields{v,i} %structfieldtypes{"vf"} %structnfields{2}
+param	vector	eparam.v	0 0 0		%read{14,14} %write{2147483647,-1} %mystruct{eparam} %mystructfield{0}
+param	float	eparam.i	0		%read{14,14} %write{2147483647,-1} %mystruct{eparam} %mystructfield{1}
+global	point	P	%read{63,63} %write{2147483647,-1}
+local	float	a.f	%read{5,64} %write{1,43} %mystruct{a} %mystructfield{0}
+local	int	a.i	%read{5,64} %write{2,2} %mystruct{a} %mystructfield{1}
+local	point	a.p	%read{5,64} %write{3,63} %mystruct{a} %mystructfield{2}
+local	string	a.s	%read{5,64} %write{4,4} %mystruct{a} %mystructfield{3}
+local	float	___348_x.f	%read{11,11} %write{6,6} %mystruct{___348_x} %mystructfield{0}
+local	int	___348_x.i	%read{11,11} %write{7,7} %mystruct{___348_x} %mystructfield{1}
+local	point	___348_x.p	%read{11,11} %write{8,8} %mystruct{___348_x} %mystructfield{2}
+local	string	___348_x.s	%read{11,11} %write{9,9} %mystruct{___348_x} %mystructfield{3}
+local	float	c.f	%read{20,20} %write{15,15} %mystruct{c} %mystructfield{0}
+local	int	c.i	%read{20,20} %write{16,16} %mystruct{c} %mystructfield{1}
+local	point	c.p	%read{20,20} %write{17,17} %mystruct{c} %mystructfield{2}
+local	string	c.s	%read{20,20} %write{18,18} %mystruct{c} %mystructfield{3}
+local	float	d.f	%read{26,26} %write{21,21} %mystruct{d} %mystructfield{0}
+local	int	d.i	%read{26,26} %write{22,22} %mystruct{d} %mystructfield{1}
+local	point	d.p	%read{26,26} %write{23,23} %mystruct{d} %mystructfield{2}
+local	string	d.s	%read{26,26} %write{24,24} %mystruct{d} %mystructfield{3}
+local	float	___349_aa.f	%read{56,56} %write{50,50} %mystruct{___349_aa} %mystructfield{0}
+local	int	___349_aa.i	%read{59,61} %write{51,60} %mystruct{___349_aa} %mystructfield{1}
+local	point	___349_aa.p	%read{2147483647,-1} %write{52,52} %mystruct{___349_aa} %mystructfield{2}
+local	string	___349_aa.s	%read{2147483647,-1} %write{53,53} %mystruct{___349_aa} %mystructfield{3}
+local	float	___349_f	%read{57,57} %write{56,56}
+const	string	$const1	"test struct\n"		%read{0,0} %write{2147483647,-1}
+const	float	$const2	3.14159274		%read{1,6} %write{2147483647,-1}
+const	int	$const3	42		%read{2,2} %write{2147483647,-1}
+const	point	$const4	0 1 2		%read{3,3} %write{2147483647,-1}
+const	string	$const5	"foobar"		%read{4,4} %write{2147483647,-1}
+const	string	$const6	"a == { %g, %i, [%g], %s }\n"		%read{5,5} %write{2147483647,-1}
+const	int	$const7	2		%read{37,40} %write{2147483647,-1}
+const	float	$const8	2		%read{6,56} %write{2147483647,-1}
+const	int	$const9	21		%read{7,7} %write{2147483647,-1}
+const	point	$const10	1 2 3		%read{8,8} %write{2147483647,-1}
+const	string	$const11	"constructed"		%read{9,9} %write{2147483647,-1}
+const	string	$const12	"\n"		%read{10,30} %write{2147483647,-1}
+const	string	$const13	"constructed x == { %g, %i, [%g], %s }\n"		%read{11,11} %write{2147483647,-1}
+const	string	$const14	"struct param:  aparam == { %g, %i, [%g], %s }\n"		%read{13,13} %write{2147483647,-1}
+const	string	$const15	"Default init eparam == { %g, %g }\n"		%read{14,14} %write{2147483647,-1}
+const	string	$const16	"after c=a, c == { %g, %i, [%g], %s }\n"		%read{20,20} %write{2147483647,-1}
+const	string	$const17	"after Astruct d=a, d == { %g, %i, [%g], %s }\n"		%read{26,26} %write{2147483647,-1}
+const	string	$const18	"components of fields: a.p = %g, a.p[1] = %g\n"		%read{29,29} %write{2147483647,-1}
+const	int	$const19	1		%read{28,28} %write{2147483647,-1}
+temp	float	$tmp1	%read{29,29} %write{28,28}
+const	string	$const20	"Pass structure element to functions:\n"		%read{31,31} %write{2147483647,-1}
+const	string	$const21	" sqrt(a.f=%g) = %g\n"		%read{33,33} %write{2147483647,-1}
+temp	float	$tmp2	%read{33,33} %write{32,32}
+const	string	$const22	" after 'a.f = sqrt(a.f)', a.f = %g\n"		%read{36,36} %write{2147483647,-1}
+temp	float	$tmp3	%read{39,39} %write{38,38}
+temp	float	$tmp4	%read{38,38} %write{37,37}
+const	string	$const23	" after 'a.p[2] = sqrt(a.p[2])', a.p[2] = %g\n"		%read{41,41} %write{2147483647,-1}
+temp	float	$tmp5	%read{41,41} %write{40,40}
+const	string	$const24	"test_output_param"		%read{42,46} %write{2147483647,-1}
+const	float	$const25	310.5		%read{43,47} %write{2147483647,-1}
+const	string	$const26	" after writing via a function output arg, a.f = %g\n"		%read{44,44} %write{2147483647,-1}
+const	int	$const27	0		%read{45,48} %write{2147483647,-1}
+temp	float	$tmp6	%read{48,48} %write{45,47}
+const	string	$const28	" after writing via a function output arg, a.p = %g\n"		%read{49,49} %write{2147483647,-1}
+const	string	$const29	"\nPass whole struct as function argument:\n"		%read{54,54} %write{2147483647,-1}
+const	string	$const30	"func_with_struct_param"		%read{55,55} %write{2147483647,-1}
+const	string	$const31	"  func_with_struct_param(aa) = %g\n"		%read{57,57} %write{2147483647,-1}
+const	string	$const32	"func_with_struct_output_param"		%read{58,58} %write{2147483647,-1}
+const	int	$const33	14		%read{59,59} %write{2147483647,-1}
+const	string	$const34	"  after func_with_struct_output_param(aa), aa.i = %d\n"		%read{61,61} %write{2147483647,-1}
+const	string	$const35	"\n\nVarying:\n"		%read{62,62} %write{2147483647,-1}
+const	string	$const36	"after a.p=P, a == { %g, %i, [%g], %s }\n"		%read{64,64} %write{2147483647,-1}
+code ___main___
+# testsuite/struct/test.osl:48
+# 
+	printf		$const1 	%filename{"testsuite/struct/test.osl"} %line{48} %argrw{"r"}
+# testsuite/struct/test.osl:54
+#     a.i = 42;
+	assign		a.f $const2 	%line{54} %argrw{"wr"}
+# testsuite/struct/test.osl:55
+#     a.p = point (0, 1, 2);
+	assign		a.i $const3 	%line{55} %argrw{"wr"}
+# testsuite/struct/test.osl:56
+#     a.s = "foobar";
+	assign		a.p $const4 	%line{56} %argrw{"wr"}
+# testsuite/struct/test.osl:57
+# 
+	assign		a.s $const5 	%line{57} %argrw{"wr"}
+# testsuite/struct/test.osl:60
+# 
+	printf		$const6 a.f a.i a.p a.s 	%line{60} %argrw{"rrrrr"}
+# testsuite/struct/test.osl:64
+#         printf ("\n");
+	mul		___348_x.f $const2 $const8 	%line{64} %argrw{"wrr"}
+	assign		___348_x.i $const9 	%argrw{"wr"}
+	assign		___348_x.p $const10 	%argrw{"wr"}
+	assign		___348_x.s $const11 	%argrw{"wr"}
+# testsuite/struct/test.osl:65
+#         printf ("constructed x == { %g, %i, [%g], %s }\n", x.f, x.i, x.p, x.s);
+	printf		$const12 	%line{65} %argrw{"r"}
+# testsuite/struct/test.osl:66
+#     }
+	printf		$const13 ___348_x.f ___348_x.i ___348_x.p ___348_x.s 	%line{66} %argrw{"rrrrr"}
+# testsuite/struct/test.osl:70
+#     printf ("struct param:  aparam == { %g, %i, [%g], %s }\n",
+	printf		$const12 	%line{70} %argrw{"r"}
+# testsuite/struct/test.osl:71
+#             aparam.f, aparam.i, aparam.p, aparam.s);
+	printf		$const14 aparam.f aparam.i aparam.p aparam.s 	%line{71} %argrw{"rrrrr"}
+# testsuite/struct/test.osl:75
+# 
+	printf		$const15 eparam.v eparam.i 	%line{75} %argrw{"rrr"}
+# testsuite/struct/test.osl:81
+#     printf ("\n");
+	assign		c.f a.f 	%line{81} %argrw{"wr"}
+	assign		c.i a.i 	%argrw{"wr"}
+	assign		c.p a.p 	%argrw{"wr"}
+	assign		c.s a.s 	%argrw{"wr"}
+# testsuite/struct/test.osl:82
+#     printf ("after c=a, c == { %g, %i, [%g], %s }\n", c.f, c.i, c.p, c.s);
+	printf		$const12 	%line{82} %argrw{"r"}
+# testsuite/struct/test.osl:83
+# 
+	printf		$const16 c.f c.i c.p c.s 	%line{83} %argrw{"rrrrr"}
+# testsuite/struct/test.osl:86
+#     printf ("\n");
+	assign		d.f a.f 	%line{86} %argrw{"wr"}
+	assign		d.i a.i 	%argrw{"wr"}
+	assign		d.p a.p 	%argrw{"wr"}
+	assign		d.s a.s 	%argrw{"wr"}
+# testsuite/struct/test.osl:87
+#     printf ("after Astruct d=a, d == { %g, %i, [%g], %s }\n", d.f, d.i, d.p, d.s);
+	printf		$const12 	%line{87} %argrw{"r"}
+# testsuite/struct/test.osl:88
+# 
+	printf		$const17 d.f d.i d.p d.s 	%line{88} %argrw{"rrrrr"}
+# testsuite/struct/test.osl:91
+#     printf ("components of fields: a.p = %g, a.p[1] = %g\n", a.p, a.p[1]);
+	printf		$const12 	%line{91} %argrw{"r"}
+# testsuite/struct/test.osl:92
+# 
+	compref		$tmp1 a.p $const19 	%line{92} %argrw{"wrr"}
+	printf		$const18 a.p $tmp1 	%argrw{"rrr"}
+# testsuite/struct/test.osl:95
+#     printf ("Pass structure element to functions:\n");
+	printf		$const12 	%line{95} %argrw{"r"}
+# testsuite/struct/test.osl:96
+#     printf (" sqrt(a.f=%g) = %g\n", a.f, sqrt(a.f));
+	printf		$const20 	%line{96} %argrw{"r"}
+# testsuite/struct/test.osl:97
+#     a.f = sqrt(a.f);
+	sqrt		$tmp2 a.f 	%line{97} %argrw{"wr"}
+	printf		$const21 a.f $tmp2 	%argrw{"rrr"}
+# testsuite/struct/test.osl:98
+#     printf (" after 'a.f = sqrt(a.f)', a.f = %g\n", a.f);
+	sqrt		a.f a.f 	%line{98} %argrw{"wr"}
+	assign		a.f a.f 	%argrw{"wr"}
+# testsuite/struct/test.osl:99
+#     a.p[2] = sqrt (a.p[2]);
+	printf		$const22 a.f 	%line{99} %argrw{"rr"}
+# testsuite/struct/test.osl:100
+#     printf (" after 'a.p[2] = sqrt(a.p[2])', a.p[2] = %g\n", a.p[2]);
+	compref		$tmp4 a.p $const7 	%line{100} %argrw{"wrr"}
+	sqrt		$tmp3 $tmp4 	%argrw{"wr"}
+	compassign	a.p $const7 $tmp3 	%argrw{"wrr"}
+# testsuite/struct/test.osl:101
+# 
+	compref		$tmp5 a.p $const7 	%line{101} %argrw{"wrr"}
+	printf		$const23 $tmp5 	%argrw{"rr"}
+# testsuite/struct/test.osl:103
+#     printf (" after writing via a function output arg, a.f = %g\n", a.f);
+	functioncall	$const24 44 	%line{103} %argrw{"r"}
+# testsuite/struct/test.osl:24
+# }
+	assign		a.f $const25 	%line{24} %argrw{"wr"}
+# testsuite/struct/test.osl:104
+#     test_output_param (a.p[0]);
+	printf		$const26 a.f 	%line{104} %argrw{"rr"}
+# testsuite/struct/test.osl:105
+#     printf (" after writing via a function output arg, a.p = %g\n", a.p);
+	compref		$tmp6 a.p $const27 	%line{105} %argrw{"wrr"}
+	functioncall	$const24 48 	%argrw{"r"}
+# testsuite/struct/test.osl:24
+# }
+	assign		$tmp6 $const25 	%line{24} %argrw{"wr"}
+# testsuite/struct/test.osl:105
+#     printf (" after writing via a function output arg, a.p = %g\n", a.p);
+	compassign	a.p $const27 $tmp6 	%line{105} %argrw{"wrr"}
+# testsuite/struct/test.osl:106
+# 
+	printf		$const28 a.p 	%line{106} %argrw{"rr"}
+# testsuite/struct/test.osl:109
+#         printf ("\nPass whole struct as function argument:\n");
+	assign		___349_aa.f a.f 	%line{109} %argrw{"wr"}
+	assign		___349_aa.i a.i 	%argrw{"wr"}
+	assign		___349_aa.p a.p 	%argrw{"wr"}
+	assign		___349_aa.s a.s 	%argrw{"wr"}
+# testsuite/struct/test.osl:110
+#         float f = func_with_struct_param (aa);
+	printf		$const29 	%line{110} %argrw{"r"}
+# testsuite/struct/test.osl:111
+#         printf ("  func_with_struct_param(aa) = %g\n", f);
+	functioncall	$const30 57 	%line{111} %argrw{"r"}
+# testsuite/struct/test.osl:30
+# }
+	mul		___349_f ___349_aa.f $const8 	%line{30} %argrw{"wrr"}
+# testsuite/struct/test.osl:112
+#         func_with_struct_output_param (aa);
+	printf		$const31 ___349_f 	%line{112} %argrw{"rr"}
+# testsuite/struct/test.osl:113
+#         printf ("  after func_with_struct_output_param(aa), aa.i = %d\n", aa.i);
+	functioncall	$const32 61 	%line{113} %argrw{"r"}
+# testsuite/struct/test.osl:37
+# }
+	mul		___349_aa.i ___349_aa.i $const33 	%line{37} %argrw{"wrr"}
+	assign		___349_aa.i ___349_aa.i 	%argrw{"wr"}
+# testsuite/struct/test.osl:114
+#     }
+	printf		$const34 ___349_aa.i 	%line{114} %argrw{"rr"}
+# testsuite/struct/test.osl:118
+#     a.p = P;
+	printf		$const35 	%line{118} %argrw{"r"}
+# testsuite/struct/test.osl:119
+#     printf ("after a.p=P, a == { %g, %i, [%g], %s }\n", a.f, a.i, a.p, a.s);
+	assign		a.p P 	%line{119} %argrw{"wr"}
+# testsuite/struct/test.osl:120
+# }
+	printf		$const36 a.f a.i a.p a.s 	%line{120} %argrw{"rrrrr"}
+	end

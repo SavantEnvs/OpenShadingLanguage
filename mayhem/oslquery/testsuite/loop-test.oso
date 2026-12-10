@@ -1,0 +1,221 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/loop-test.oso
+shader test
+global	float	u	%read{9,47} %write{2147483647,-1}
+global	float	v	%read{10,48} %write{2147483647,-1}
+local	int	___345_i	%read{3,7} %write{1,6}
+local	float	___347_i	%read{11,18} %write{10,17}
+local	int	___350_i	%read{22,25} %write{21,25}
+local	float	___352_i	%read{28,37} %write{27,27}
+local	float	___353_i	%read{32,36} %write{31,36}
+local	int	___355_i	%read{41,45} %write{39,44}
+local	float	___357_i	%read{49,56} %write{48,55}
+local	int	___359_hit	%read{59,65} %write{57,64}
+local	int	___359_i	%read{61,64} %write{58,64}
+const	string	$const1	"\nCount 0 to 4 using 'while':\n"		%read{0,0} %write{2147483647,-1}
+const	int	$const2	0		%read{1,63} %write{2147483647,-1}
+const	int	$const3	5		%read{3,51} %write{2147483647,-1}
+temp	int	$tmp1	%read{3,6} %write{3,6}
+temp	int	$tmp2	%read{2,6} %write{3,6}
+const	string	$const4	"  i = %d\n"		%read{5,43} %write{2147483647,-1}
+const	int	$const5	1		%read{6,64} %write{2147483647,-1}
+const	string	$const6	"After loop, i = %d\n"		%read{7,45} %write{2147483647,-1}
+const	string	$const7	"\nVarying 'while', count up until < 5:\n"		%read{8,8} %write{2147483647,-1}
+const	float	$const8	0.5		%read{9,47} %write{2147483647,-1}
+temp	float	$tmp3	%read{10,10} %write{9,9}
+const	string	$const9	" Start with i = %g\n"		%read{11,49} %write{2147483647,-1}
+temp	int	$tmp4	%read{13,17} %write{13,17}
+temp	int	$tmp5	%read{12,17} %write{13,17}
+const	string	$const10	" iteration:\n"		%read{15,53} %write{2147483647,-1}
+const	string	$const11	"  i = %g\n"		%read{16,54} %write{2147483647,-1}
+const	float	$const12	1		%read{17,55} %write{2147483647,-1}
+const	string	$const13	"After loop, i = %g\n"		%read{18,56} %write{2147483647,-1}
+const	string	$const14	"\nCount 0 to 4 using 'for':\n"		%read{19,19} %write{2147483647,-1}
+temp	int	$tmp6	%read{22,25} %write{22,25}
+temp	int	$tmp7	%read{20,25} %write{21,25}
+const	string	$const15	"\nVarying 'for', count up until < 5:\n"		%read{26,26} %write{2147483647,-1}
+const	int	$const16	15		%read{27,27} %write{2147483647,-1}
+const	string	$const17	" outer scope i = %g\n"		%read{28,37} %write{2147483647,-1}
+temp	float	$tmp8	%read{31,36} %write{30,36}
+temp	int	$tmp9	%read{32,36} %write{32,36}
+temp	int	$tmp10	%read{29,36} %write{30,36}
+const	string	$const18	"\nCount using 'do...while(i<5)':\n"		%read{38,38} %write{2147483647,-1}
+temp	int	$tmp11	%read{41,44} %write{41,44}
+temp	int	$tmp12	%read{40,44} %write{41,44}
+const	string	$const19	"\nVarying do...while(i<5):\n"		%read{46,46} %write{2147483647,-1}
+temp	float	$tmp13	%read{48,48} %write{47,47}
+temp	int	$tmp14	%read{51,55} %write{51,55}
+temp	int	$tmp15	%read{50,55} %write{51,55}
+const	string	$const20	"\nTesting while(var) hit=%d\n"		%read{59,59} %write{2147483647,-1}
+temp	int	$tmp16	%read{60,64} %write{61,64}
+const	string	$const21	"  first loop, i=%d, hit=%d\n"		%read{62,62} %write{2147483647,-1}
+const	string	$const22	"  loop exited, hit is %d\n"		%read{65,65} %write{2147483647,-1}
+code ___main___
+# testsuite/loop/test.osl:10
+#         int i = 0;
+	printf		$const1 	%filename{"testsuite/loop/test.osl"} %line{10} %argrw{"r"}
+# testsuite/loop/test.osl:11
+#         while (i < 5) {
+	assign		___345_i $const2 	%line{11} %argrw{"wr"}
+# testsuite/loop/test.osl:12
+#             printf ("  i = %d\n", i);
+	while		$tmp2 3 5 7 7 	%line{12} %argrw{"r"}
+	lt		$tmp1 ___345_i $const3 	%argrw{"wrr"}
+	neq		$tmp2 $tmp1 $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:13
+#             ++i;
+	printf		$const4 ___345_i 	%line{13} %argrw{"rr"}
+# testsuite/loop/test.osl:14
+#         }
+	add		___345_i ___345_i $const5 	%line{14} %argrw{"wrr"}
+# testsuite/loop/test.osl:16
+#     }
+	printf		$const6 ___345_i 	%line{16} %argrw{"rr"}
+# testsuite/loop/test.osl:20
+#         float i = 0.5 + u + v;
+	printf		$const7 	%line{20} %argrw{"r"}
+# testsuite/loop/test.osl:21
+#         printf (" Start with i = %g\n", i);
+	add		$tmp3 $const8 u 	%line{21} %argrw{"wrr"}
+	add		___347_i $tmp3 v 	%argrw{"wrr"}
+# testsuite/loop/test.osl:22
+#         while (i < 5) {
+	printf		$const9 ___347_i 	%line{22} %argrw{"rr"}
+# testsuite/loop/test.osl:23
+#             printf (" iteration:\n");
+	while		$tmp5 13 15 18 18 	%line{23} %argrw{"r"}
+	lt		$tmp4 ___347_i $const3 	%argrw{"wrr"}
+	neq		$tmp5 $tmp4 $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:24
+#             printf ("  i = %g\n", i);
+	printf		$const10 	%line{24} %argrw{"r"}
+# testsuite/loop/test.osl:25
+#             ++i;
+	printf		$const11 ___347_i 	%line{25} %argrw{"rr"}
+# testsuite/loop/test.osl:26
+#         }
+	add		___347_i ___347_i $const12 	%line{26} %argrw{"wrr"}
+# testsuite/loop/test.osl:28
+#     }
+	printf		$const13 ___347_i 	%line{28} %argrw{"rr"}
+# testsuite/loop/test.osl:32
+#         for (int i = 0; i < 5; ++i) {
+	printf		$const14 	%line{32} %argrw{"r"}
+# testsuite/loop/test.osl:33
+#             printf ("  i = %d\n", i);
+	for		$tmp7 22 24 25 26 	%line{33} %argrw{"r"}
+	assign		___350_i $const2 	%argrw{"wr"}
+	lt		$tmp6 ___350_i $const3 	%argrw{"wrr"}
+	neq		$tmp7 $tmp6 $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:34
+#         }
+	printf		$const4 ___350_i 	%line{34} %argrw{"rr"}
+# testsuite/loop/test.osl:33
+#             printf ("  i = %d\n", i);
+	add		___350_i ___350_i $const5 	%line{33} %argrw{"wrr"}
+# testsuite/loop/test.osl:39
+#         float i = 15;
+	printf		$const15 	%line{39} %argrw{"r"}
+# testsuite/loop/test.osl:40
+#         printf (" outer scope i = %g\n", i);  // test scoping rules
+	assign		___352_i $const16 	%line{40} %argrw{"wr"}
+# testsuite/loop/test.osl:41
+#         for (float i = 0.5+u+v;  i < 5;  ++i) {
+	printf		$const17 ___352_i 	%line{41} %argrw{"rr"}
+# testsuite/loop/test.osl:42
+#             printf (" iteration:\n");
+	for		$tmp10 32 34 36 37 	%line{42} %argrw{"r"}
+	add		$tmp8 $const8 u 	%argrw{"wrr"}
+	add		___353_i $tmp8 v 	%argrw{"wrr"}
+	lt		$tmp9 ___353_i $const3 	%argrw{"wrr"}
+	neq		$tmp10 $tmp9 $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:43
+#             printf ("  i = %g\n", i);
+	printf		$const10 	%line{43} %argrw{"r"}
+# testsuite/loop/test.osl:44
+#         }
+	printf		$const11 ___353_i 	%line{44} %argrw{"rr"}
+# testsuite/loop/test.osl:42
+#             printf (" iteration:\n");
+	add		___353_i ___353_i $const12 	%line{42} %argrw{"wrr"}
+# testsuite/loop/test.osl:46
+#     }
+	printf		$const17 ___352_i 	%line{46} %argrw{"rr"}
+# testsuite/loop/test.osl:50
+#         int i = 0;
+	printf		$const18 	%line{50} %argrw{"r"}
+# testsuite/loop/test.osl:51
+#         do {
+	assign		___355_i $const2 	%line{51} %argrw{"wr"}
+# testsuite/loop/test.osl:52
+#             printf ("  i = %d\n", i);
+	dowhile		$tmp12 41 43 45 45 	%line{52} %argrw{"r"}
+# testsuite/loop/test.osl:55
+#         printf ("After loop, i = %d\n", i);
+	lt		$tmp11 ___355_i $const3 	%line{55} %argrw{"wrr"}
+	neq		$tmp12 $tmp11 $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:53
+#             ++i;
+	printf		$const4 ___355_i 	%line{53} %argrw{"rr"}
+# testsuite/loop/test.osl:54
+#         } while (i < 5);
+	add		___355_i ___355_i $const5 	%line{54} %argrw{"wrr"}
+# testsuite/loop/test.osl:56
+#     }
+	printf		$const6 ___355_i 	%line{56} %argrw{"rr"}
+# testsuite/loop/test.osl:60
+#         float i = 0.5 + u + v;
+	printf		$const19 	%line{60} %argrw{"r"}
+# testsuite/loop/test.osl:61
+#         printf (" Start with i = %g\n", i);
+	add		$tmp13 $const8 u 	%line{61} %argrw{"wrr"}
+	add		___357_i $tmp13 v 	%argrw{"wrr"}
+# testsuite/loop/test.osl:62
+#         do {
+	printf		$const9 ___357_i 	%line{62} %argrw{"rr"}
+# testsuite/loop/test.osl:63
+#             printf (" iteration:\n");
+	dowhile		$tmp15 51 53 56 56 	%line{63} %argrw{"r"}
+# testsuite/loop/test.osl:67
+#         printf ("After loop, i = %g\n", i);
+	lt		$tmp14 ___357_i $const3 	%line{67} %argrw{"wrr"}
+	neq		$tmp15 $tmp14 $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:64
+#             printf ("  i = %g\n", i);
+	printf		$const10 	%line{64} %argrw{"r"}
+# testsuite/loop/test.osl:65
+#             ++i;
+	printf		$const11 ___357_i 	%line{65} %argrw{"rr"}
+# testsuite/loop/test.osl:66
+#         } while (i < 5);
+	add		___357_i ___357_i $const12 	%line{66} %argrw{"wrr"}
+# testsuite/loop/test.osl:68
+#     }
+	printf		$const13 ___357_i 	%line{68} %argrw{"rr"}
+# testsuite/loop/test.osl:76
+#         int i = 0;
+	assign		___359_hit $const5 	%line{76} %argrw{"wr"}
+# testsuite/loop/test.osl:77
+#         printf ("\nTesting while(var) hit=%d\n", hit);
+	assign		___359_i $const2 	%line{77} %argrw{"wr"}
+# testsuite/loop/test.osl:78
+#         while (hit) {
+	printf		$const20 ___359_hit 	%line{78} %argrw{"rr"}
+# testsuite/loop/test.osl:79
+#             printf ("  first loop, i=%d, hit=%d\n", i, hit);
+	while		$tmp16 61 62 65 65 	%line{79} %argrw{"r"}
+	neq		$tmp16 ___359_hit $const2 	%argrw{"wrr"}
+# testsuite/loop/test.osl:80
+#             hit = 0;
+	printf		$const21 ___359_i ___359_hit 	%line{80} %argrw{"rrr"}
+# testsuite/loop/test.osl:81
+#             ++i;
+	assign		___359_hit $const2 	%line{81} %argrw{"wr"}
+# testsuite/loop/test.osl:82
+#         }
+	add		___359_i ___359_i $const5 	%line{82} %argrw{"wrr"}
+# testsuite/loop/test.osl:84
+#     }
+	printf		$const22 ___359_hit 	%line{84} %argrw{"rr"}
+	end

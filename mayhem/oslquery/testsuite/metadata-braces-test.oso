@@ -1,0 +1,11 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/metadata-braces-test.oso
+shader test
+param	int	myparam	0		%meta{int,foo,1} %meta{string,mymetadata,"blah{}blah"} %meta{int,bar,5}  %read{0,0} %write{2147483647,-1}
+const	string	$const1	"myparam = %d\n"		%read{0,0} %write{2147483647,-1}
+code ___main___
+# testsuite/metadata-braces/test.osl:12
+# }
+	printf		$const1 myparam 	%filename{"testsuite/metadata-braces/test.osl"} %line{12} %argrw{"rr"}
+	end

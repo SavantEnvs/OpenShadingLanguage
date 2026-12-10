@@ -1,0 +1,9 @@
+project: savantenvs/OpenShadingLanguage
+target: osoload
+cmds:
+  - cmd: /mayhem/fuzz_osoload
+    libfuzzer: true
+    timeout: 10
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/osoload/testsuite

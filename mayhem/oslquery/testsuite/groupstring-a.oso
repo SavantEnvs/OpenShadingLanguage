@@ -1,0 +1,23 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/groupstring-a.oso
+shader a
+param	float	Kd	0.5		%read{0,1} %write{2147483647,-1}
+oparam	float	f_out	0		%read{3,3} %write{0,0}
+oparam	color	c_out	0 0 0		%read{3,3} %write{2,2}
+temp	float	$tmp1	%read{2,2} %write{1,1}
+const	float	$const2	2		%read{1,1} %write{2147483647,-1}
+const	float	$const4	1		%read{2,2} %write{2147483647,-1}
+const	string	$const5	"a: f_out = %g, c_out = %g\n"		%read{3,3} %write{2147483647,-1}
+code ___main___
+# testsuite/groupstring/a.osl:11
+#     c_out = color (Kd/2, 1, 1);
+	assign		f_out Kd 	%filename{"testsuite/groupstring/a.osl"} %line{11} %argrw{"wr"}
+# testsuite/groupstring/a.osl:12
+#     printf ("a: f_out = %g, c_out = %g\n", f_out, c_out);
+	div		$tmp1 Kd $const2 	%line{12} %argrw{"wrr"}
+	color		c_out $tmp1 $const4 $const4 	%argrw{"wrrr"}
+# testsuite/groupstring/a.osl:13
+# }
+	printf		$const5 f_out c_out 	%line{13} %argrw{"rrr"}
+	end

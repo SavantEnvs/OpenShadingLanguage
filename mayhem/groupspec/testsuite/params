@@ -1,0 +1,1 @@
+param float Kd 0.25 ; param string name "hello" ; param int[3] ia 4 5 6 ; shader a alayer ; param color c_in 1 2 3 [[int interpolated=1]] ; shader b blayer ; connect alayer.f_out blayer.f_in ;

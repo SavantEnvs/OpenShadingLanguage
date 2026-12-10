@@ -1,0 +1,12 @@
+OpenShadingLanguage 1.00
+# Compiled by oslc 1.17.0.0dev
+# options: -q -I/mayhem/src/shaders -o /tmp/seeds/oso/groupstring-b.oso
+shader b
+param	float	f_in	41		%read{0,0} %write{2147483647,-1}
+param	color	c_in	42 42 42		%read{0,0} %write{2147483647,-1}
+const	string	$const1	"b: f_in = %g, c_in = %g\n"		%read{0,0} %write{2147483647,-1}
+code ___main___
+# testsuite/groupstring/b.osl:10
+# }
+	printf		$const1 f_in c_in 	%filename{"testsuite/groupstring/b.osl"} %line{10} %argrw{"rrr"}
+	end
